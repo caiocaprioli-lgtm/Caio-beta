@@ -1,0 +1,9 @@
+name = "caio-beta"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+
+[[routes]]
+pattern = "beta.caiocaprioli.com.br"
+custom_domain = true
