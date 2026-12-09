@@ -38,15 +38,16 @@ body.menu-on .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}body
 .menu{position:fixed;inset:0;z-index:65;background:rgba(14,14,17,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:80px 20px 30px;opacity:0;pointer-events:none;transition:opacity .35s;overflow:auto}
 body.menu-on .menu{opacity:1;pointer-events:auto}
 .menu .mwrap{width:min(760px,100%)}.menu .k{color:var(--mute)}
-.mapps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.mapps a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;background:#18171c;border:1px solid rgba(246,236,223,.08);text-decoration:none;transform:translateY(16px);opacity:0;transition:transform .5s,opacity .5s,border-color .2s;transition-delay:calc(var(--i)*40ms)}
-body.menu-on .mapps a{transform:none;opacity:1}
-.mapps a:hover{border-color:#d2f36b}
-.mapps img{width:56px;height:40px;object-fit:cover;border-radius:8px}
-.mapps b{font:800 14px var(--wide);letter-spacing:-.02em;display:block}.mapps small{color:var(--mute);font-size:12px}
-.msecs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.msecs a{padding:11px 16px;border-radius:99px;border:1px solid rgba(246,236,223,.25);text-decoration:none;font-weight:700;font-size:14px}
-@media (max-width:600px){.mapps{grid-template-columns:1fr}}
+.msecs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.msecs a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:14px 18px;border-radius:18px;background:var(--c);color:var(--t);text-decoration:none;font:900 17px var(--wide);letter-spacing:-.03em;box-shadow:4px 4px 0 rgba(246,236,223,.12);transform:translateY(14px);opacity:0;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.msecs a:nth-child(1){transition-delay:.02s}.msecs a:nth-child(2){transition-delay:.06s}.msecs a:nth-child(3){transition-delay:.1s}.msecs a:nth-child(4){transition-delay:.14s}.msecs a:nth-child(5){transition-delay:.18s}.msecs a:nth-child(6){transition-delay:.22s}
+body.menu-on .msecs a{transform:none;opacity:1}.msecs a:hover{transform:translateY(-3px) rotate(-1deg)}
+.msecs a i{font:700 11px var(--mono);font-style:normal;letter-spacing:.1em;opacity:.7;order:2}
+.mapps{display:flex;flex-direction:column;margin-top:8px}
+.mapps a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding:13px 2px;border-bottom:1px solid rgba(246,236,223,.12);text-decoration:none;color:var(--cream);transform:translateY(10px);opacity:0;transition:transform .45s,opacity .45s,color .2s;transition-delay:calc(.2s + var(--i)*35ms)}
+body.menu-on .mapps a{transform:none;opacity:1}.mapps a:hover{color:#d2f36b}
+.mapps b{font:800 16px var(--wide);letter-spacing:-.02em;white-space:nowrap}.mapps span{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mapps svg{align-self:center}
+@media (max-width:600px){.msecs{grid-template-columns:1fr 1fr;gap:8px}.msecs a{min-height:56px;font-size:15px;padding:12px 14px}.mapps span{display:none}.mapps a{grid-template-columns:1fr auto;padding:12px 2px}}
 
 /* 1. ABERTURA */
 .open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,34px);padding:64px clamp(10px,2vw,28px) 40px;background:radial-gradient(120% 80% at 50% 115%,#20163a,var(--bg) 62%)}
@@ -247,7 +248,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .app{display:flex;flex-direction:column;background:#fff;color:var(--sf);border-radius:22px;overflow:hidden;text-decoration:none;border:4px solid var(--sf);box-shadow:8px 8px 0 var(--sf);transition:transform .25s,box-shadow .25s}
 .app:hover{transform:translate(-4px,-4px) rotate(-1deg)!important;box-shadow:12px 12px 0 var(--sf)}
 .app .im{aspect-ratio:16/10;overflow:hidden;border-bottom:4px solid var(--sf)}.app img{width:100%;height:100%;object-fit:cover}
-.app .tx{padding:12px 14px 14px}
+.app .tx{padding:12px 14px 14px}.app.feat{grid-column:span 2;flex-direction:row}.app.feat .im{flex:1.4;aspect-ratio:auto;min-height:220px;border-bottom:0;border-right:4px solid var(--sf)}.app.feat .tx{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px}.app.feat b{font-size:clamp(20px,2.4vw,30px)}.app.feat small{font-size:15px}
 .app b{font:800 15px var(--wide);letter-spacing:-.02em}
 .app small{display:block;margin-top:5px;font-size:13px;line-height:1.4;font-weight:500;opacity:.8}
 
@@ -272,13 +273,16 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
  .grid{grid-template-columns:1fr 1fr;gap:12px}
  .ct{grid-template-columns:1fr}
  .app .tx{padding:10px}.app b{font-size:13px}.app small{display:none}
+ .app.feat{flex-direction:column}.app.feat .im{aspect-ratio:16/9;min-height:0;border-right:0;border-bottom:4px solid var(--sf)}.app.feat .tx{padding:14px}.app.feat b{font-size:18px}.app.feat small{display:block;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.sec h2 .w>span{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><a class="logo" href="#inicio" aria-label="Início"><span>chc</span></a><div class="tr"><a class="sk" id="skip" href="#perfil">pular a viagem ↓</a><button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
-<nav class="menu" id="menu" aria-label="Menu"><div class="mwrap"><p class="k">meus apps</p><div class="mapps" id="mapps"></div><p class="k" style="margin-top:28px">no site</p><div class="msecs"><a href="#metro" data-m>Linha CHC</a><a href="#perfil" data-m>Perfil</a><a href="#carreira" data-m>Carreira</a><a href="#apps" data-m>Apps</a><a href="#passado" data-m>Passado</a><a href="#contato" data-m>Contato</a></div></div></nav>
+<nav class="menu" id="menu" aria-label="Menu"><div class="mwrap"><p class="k">no site</p><div class="msecs">
+<a href="#metro" data-m style="--c:#d2f36b;--t:#14141a"><i>00</i>Linha CHC</a><a href="#perfil" data-m style="--c:#3b5bff;--t:#d2f36b"><i>01</i>Perfil</a><a href="#carreira" data-m style="--c:#d2f36b;--t:#14141a"><i>02</i>Carreira</a><a href="#apps" data-m style="--c:#ff4fa3;--t:#2a0636"><i>03</i>Apps</a><a href="#passado" data-m style="--c:#8b5cf6;--t:#fff4d6"><i>04</i>Passado</a><a href="#contato" data-m style="--c:#ff6a1a;--t:#fff4d6"><i>05</i>Contato</a></div>
+<p class="k" style="margin-top:30px">meus apps</p><div class="mapps" id="mapps"></div></div></nav>
 
 <!-- 1. ABERTURA + BILHETE -->
 <section class="snap open" id="inicio">
@@ -904,18 +908,17 @@ const order = ['inicio', 'metro', 'perfil', 'carreira', 'apps', 'passado', 'cont
 document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => { const i = order.indexOf(b.closest('section').id); document.getElementById(order[i + 1]).scrollIntoView({ behavior: 'smooth' }); }));
 document.querySelectorAll('[data-split]').forEach((h) => { let i = 0; h.innerHTML = h.innerHTML.split(/<br>/).map((ln) => ln.split(' ').map((w) => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); });
 const APPS = [
-  ['Compatibilidade', 'Como os signos combinam, com IA.', 'https://compatibilidade.caiocaprioli.com.br/', 'compatibilidade'],
-  ['Mapa Astral', 'Seu mapa astral com IA, em 30 segundos.', 'https://mapa-astral.caiocaprioli.com.br/', 'mapa-astral'],
   ['Wrapped 2026', 'O que bombou no seu Instagram em 2026.', 'https://wrapped.caiocaprioli.com.br/', 'wrapped'],
-  ['GEO Radar', 'Quais marcas aparecem nas respostas das IAs.', 'https://geo.caiocaprioli.com.br/', 'geo-radar'],
+  ['Mapa Astral', 'Seu mapa astral com IA, em 30 segundos.', 'https://mapa-astral.caiocaprioli.com.br/', 'mapa-astral'],
   ['Olha pra Cima', 'O que dá pra ver no céu agora.', 'https://olhapracima.caiocaprioli.com.br/', 'olha-pra-cima'],
-  ['Minha Era', 'Três perguntas: qual é a sua era?', 'https://era.caiocaprioli.com.br/', 'minha-era'],
   ['IA vai dominar o mundo', 'Sua biografia não autorizada, por uma IA.', 'https://iavaidominaromundo.caiocaprioli.com/', 'ia-vai-dominar'],
-  ['Grande Família', 'Futebol, família e a Copa Feminina de 2027.', 'https://grandefamilia.caiocaprioli.com.br/', 'grande-familia'],
+  ['Bolão Grande Família', 'Futebol, família e a Copa Feminina de 2027.', 'https://grandefamilia.caiocaprioli.com.br/', 'grande-familia'],
+  ['Currículo', 'Minha trajetória inteira, em um site.', 'https://curriculo.caiocaprioli.com.br/', 'curriculo'],
+  ['Compatibilidade', 'Como os signos combinam, com IA.', 'https://compatibilidade.caiocaprioli.com.br/', 'compatibilidade'],
 ];
 const dirs = ['l', 'u', 'z', 'r'];
-$('#mapps').innerHTML = APPS.map(([t, p, u, i], n) => `<a href="${u}" target="_blank" rel="noopener" style="--i:${n}"><img src="img/${i}.jpg" alt=""><span><b>${t}</b><small>${p}</small></span></a>`).join('');
-$('#grid').innerHTML = APPS.map(([t, p, u, i], n) => `<a class="app rv ${dirs[n % 4]}" style="--d:${200 + n * 90}" href="${u}" target="_blank" rel="noopener"><div class="im"><img src="img/${i}.jpg" alt="Tela do app ${t}" loading="lazy"></div><div class="tx"><b>${t}</b><small>${p}</small></div></a>`).join('');
+$('#mapps').innerHTML = APPS.map(([t, p, u], n) => `<a href="${u}" target="_blank" rel="noopener" style="--i:${n}"><b>${t}</b><span>${p}</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
+$('#grid').innerHTML = APPS.map(([t, p, u, i], n) => `<a class="app rv ${dirs[n % 4]}${n === 0 ? ' feat' : ''}" style="--d:${200 + n * 90}" href="${u}" target="_blank" rel="noopener"><div class="im"><img src="img/${i}.jpg" alt="Tela do app ${t}" loading="lazy"></div><div class="tx"><b>${t}</b><small>${p}</small></div></a>`).join('');
 
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .22 });
 document.querySelectorAll('.sec').forEach((s) => io.observe(s));
