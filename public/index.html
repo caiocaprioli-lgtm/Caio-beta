@@ -582,6 +582,11 @@ let t0 = performance.now();
 let fe = null;
 open.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; fe = [e.clientX, e.clientY]; requestAnimationFrame(peixe); });
 open.addEventListener('pointerleave', () => { fe = null; chars.forEach((c) => (c.style.transform = '')); });
+// no celular: o dedo passando por cima do nome faz o mesmo efeito (só no nome, para não atrapalhar o bilhete)
+{ const solta = () => { fe = null; chars.forEach((c) => { c.style.transition = 'transform .35s cubic-bezier(.2,1.4,.4,1)'; c.style.transform = ''; c.style.zIndex = ''; }); };
+  const toque = (e) => { const t = e.touches[0]; if (!t) return; fe = [t.clientX, t.clientY]; chars.forEach((c) => (c.style.transition = 'transform .12s ease-out')); requestAnimationFrame(peixe); };
+  big.addEventListener('touchstart', toque, { passive: true }); big.addEventListener('touchmove', toque, { passive: true });
+  big.addEventListener('touchend', solta); big.addEventListener('touchcancel', solta); }
 function peixe() {
   if (!fe) return; const R = Math.max(90, innerWidth * .11);
   chars.forEach((c) => { if (c.classList.contains('in')) return; const r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; const d = Math.hypot(fe[0] - cx, fe[1] - cy); const s = 1 + .34 * Math.exp(-(d * d) / (R * R)); c.style.transform = s > 1.01 ? `scale(${s.toFixed(3)})` : ''; c.style.zIndex = s > 1.2 ? 2 : ''; });
