@@ -1,44 +1,64 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Inter:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;background:#0e0e11;font-family:Inter,sans-serif;position:relative}
-.tiles{position:absolute;inset:0;background:
- linear-gradient(#0e0e11 0 0) padding-box,
- repeating-linear-gradient(0deg,#1b1b21 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,#1b1b21 0 2px,transparent 2px 88px);opacity:1}
-.tiles::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 60%,rgba(210,243,107,.16),transparent 55%),radial-gradient(ellipse at 10% 0%,rgba(139,92,246,.22),transparent 50%)}
-.lamp{position:absolute;top:0;height:12px;width:300px;border-radius:0 0 10px 10px;background:#f6ecdf;box-shadow:0 0 40px 10px rgba(246,236,223,.25)}
-.sign{position:absolute;left:60px;top:70px;width:700px;background:#111;border-radius:10px;padding:26px 34px 24px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.sign::before{content:"";position:absolute;left:0;right:0;top:12px;height:5px;background:#f6f6f6}
-.sign h1{font:800 70px/1 Inter;color:#fff;letter-spacing:-2px;margin-top:10px}
-.sign p{color:#cfcfd4;font:700 22px Inter;margin-top:12px}
-.dots{position:absolute;right:30px;top:40px;display:flex;gap:10px}
-.dots span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 32px Inter}
-.name{position:absolute;left:62px;top:315px;font:900 50px/1.02 Unbounded;letter-spacing:-2px;color:#f6ecdf}
-.name b{color:#d2f36b;font-weight:900}
-.tag{position:absolute;left:64px;top:440px;font:700 17px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#a9a9b3}
-.line{position:absolute;left:64px;right:420px;bottom:62px;height:10px;border-radius:5px;background:linear-gradient(90deg,#d2f36b,#ff8fc8,#a78bfa,#7dd3fc)}
-.line i{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#f6ecdf;border:5px solid #0e0e11;box-shadow:0 0 0 3px #f6ecdf}
-.line i.on{background:#d2f36b;box-shadow:0 0 0 3px #0e0e11,0 0 24px 6px rgba(210,243,107,.6);border-radius:9px;width:36px;height:36px;margin:-18px 0 0 -18px}
-.lbl{position:absolute;left:64px;right:420px;bottom:24px;display:flex;justify-content:space-between;font:700 13px 'JetBrains Mono';letter-spacing:.12em;color:#8a8a94}
-.door{position:absolute;right:70px;top:150px;width:300px;height:480px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#26324a,#1a2233);border:10px solid #c9ced6;border-bottom:0;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
-.door::before,.door::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:#aeb4bd}
-.door::before{left:-30px}.door::after{right:-30px}
-.caio{position:absolute;right:118px;bottom:16px;height:440px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
-.bub{position:absolute;right:150px;top:62px;background:#f6ecdf;color:#0e0e11;font:800 22px/1.25 Inter;padding:16px 22px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.bub::after{content:"";position:absolute;right:96px;bottom:-14px;border:10px solid transparent;border-top:14px solid #f6ecdf;border-bottom:0}
-.url{position:absolute;right:70px;top:24px;font:700 15px 'JetBrains Mono';color:#d2f36b;letter-spacing:.06em}
+body{width:1200px;height:630px;overflow:hidden;background:#0e0e11;font-family:Inter,sans-serif;position:relative;color:#f6ecdf}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 10%,rgba(168,160,255,.20),transparent 50%),radial-gradient(ellipse at 85% 30%,rgba(255,143,200,.16),transparent 50%),radial-gradient(ellipse at 50% 70%,rgba(210,243,107,.08),transparent 60%)}
+.name{position:absolute;left:0;right:0;top:44px;text-align:center;font:900 86px/.9 Unbounded;letter-spacing:-.045em;text-transform:uppercase}
+.name span{display:block;width:max-content;margin:0 auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+.l1{background-image:linear-gradient(90deg,#d2f36b,#7de8e0,#a8a0ff,#7de8e0)}
+.l2{background-image:linear-gradient(90deg,#ff8fc8,#ffb36b,#ffe27a,#ffb36b)}
+.l3{background-image:linear-gradient(90deg,#a8a0ff,#6f8bff,#7de8e0,#a8a0ff)}
+.tag{position:absolute;left:0;right:0;top:322px;text-align:center;font:700 19px 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:#b9b9c4}
+.foot{position:absolute;left:0;right:0;bottom:0;height:232px;background:linear-gradient(180deg,#17171c,#0b0b0e);border-top:2px solid #26262d}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#f5c400 0 28px,#1a1a1f 28px 40px);opacity:.9}
+.frase{position:absolute;left:60px;top:34px;font:800 30px Inter;letter-spacing:-.02em}
+.frase b{color:#d2f36b}
+.sign{position:absolute;right:56px;top:26px;background:#111;border-radius:7px;padding:15px 18px 12px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.sign::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:#f3f3f3}
+.sign h2{font:800 28px/1 Inter;color:#fff;letter-spacing:-1px;margin-top:4px}
+.sign i{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:800 17px Inter;font-style:normal;margin-left:5px}
+.url{position:absolute;right:60px;top:26px;font:700 14px 'JetBrains Mono';letter-spacing:.08em;color:#d2f36b}
+svg{position:absolute;left:0;bottom:0}
 </style></head><body>
-<div class="tiles"></div>
-<div class="lamp" style="left:80px"></div><div class="lamp" style="left:820px"></div>
+<div class="glow"></div>
 <div class="url">caiocaprioli.com.br</div>
-<div class="sign"><div class="dots"><span style="background:#2f9e44">C</span><span style="background:#e03131">H</span><span style="background:#1c3fbf">C</span></div><h1>Linha CHC</h1><p>Embarque · sentido Passado</p></div>
-<div class="name">Caio Henrique<br><b>Caprioli</b></div>
+<div class="name"><span class="l1">Caio</span><span class="l2">Henrique</span><span class="l3">Caprioli</span></div>
 <div class="tag">jornalista · vendedor · apps (in)úteis</div>
-<div class="line"><i class="on" style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div>
-<div class="lbl"><span>EMBARQUE</span><span>PERFIL</span><span>CARREIRA</span><span>PROJETOS</span><span>PASSADO</span></div>
-<div class="door"></div>
-<img class="caio" src="caio.png">
-<div class="bub">E aí, bora<br>embarcar comigo?</div>
+<div class="foot">
+ <div class="frase">Embarque nesta jornada <b>comigo!</b></div>
+ <div class="sign"><h2>Linha CHC</h2><span><i style="background:#2f9e44">C</i><i style="background:#e03131">H</i><i style="background:#1c3fbf">C</i></span></div>
+</div>
+<svg width="1200" height="232" viewBox="0 0 1200 232">
+ <defs>
+  <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#d2f36b"/><stop offset=".35" stop-color="#ff8fc8"/><stop offset=".65" stop-color="#a8a0ff"/><stop offset="1" stop-color="#7de8e0"/></linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f8"/><stop offset=".55" stop-color="#c9ced6"/><stop offset="1" stop-color="#8f97a3"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa3dc"/><stop offset="1" stop-color="#2f4f8a"/></linearGradient>
+ </defs>
+ <!-- trilho -->
+ <rect x="40" y="181" width="1120" height="12" rx="6" fill="url(#ln)"/>
+ <g fill="#2a2a31"><rect x="40" y="196" width="1120" height="3" rx="1.5"/></g>
+ <!-- trem parado na Embarque -->
+ <g transform="translate(64 96)">
+  <ellipse cx="160" cy="84" rx="170" ry="8" fill="#000" opacity=".5"/>
+  <path d="M8 6 Q8 0 14 0 H292 Q318 0 326 26 L332 60 Q333 70 322 70 H8 Z" fill="url(#body)"/>
+  <rect x="8" y="10" width="318" height="4" fill="#fff" opacity=".7"/>
+  <rect x="8" y="46" width="318" height="3" fill="#7a828e"/><rect x="8" y="52" width="318" height="2" fill="#7a828e"/>
+  <g fill="url(#glass)"><rect x="22" y="18" width="52" height="24" rx="5"/><rect x="128" y="18" width="52" height="24" rx="5"/><rect x="234" y="18" width="40" height="24" rx="5"/><path d="M290 18 H312 Q318 18 320 26 L323 42 H290 Z"/></g>
+  <g fill="#1d2430" stroke="#aab1bb" stroke-width="3"><rect x="84" y="14" width="34" height="54" rx="3"/><rect x="190" y="14" width="34" height="54" rx="3"/></g>
+  <line x1="101" y1="14" x2="101" y2="68" stroke="#aab1bb" stroke-width="2"/><line x1="207" y1="14" x2="207" y2="68" stroke="#aab1bb" stroke-width="2"/>
+  <circle cx="318" cy="52" r="4" fill="#ffe9a3"/>
+  <g fill="#222"><circle cx="40" cy="74" r="9"/><circle cx="66" cy="74" r="9"/><circle cx="262" cy="74" r="9"/><circle cx="288" cy="74" r="9"/></g>
+  <g fill="#9aa1ab"><circle cx="40" cy="74" r="3"/><circle cx="66" cy="74" r="3"/><circle cx="262" cy="74" r="3"/><circle cx="288" cy="74" r="3"/></g>
+ </g>
+ <!-- estações -->
+ <g font-family="JetBrains Mono" font-weight="700" font-size="13" letter-spacing="1.6" fill="#9a9aa6" text-anchor="middle">
+  <rect x="210" y="169" width="36" height="36" rx="10" fill="#d2f36b" stroke="#0e0e11" stroke-width="5"/><text x="228" y="224" fill="#f6ecdf">EMBARQUE</text>
+  <circle cx="466" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="466" y="224">PERFIL</text>
+  <circle cx="690" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="690" y="224">CARREIRA</text>
+  <circle cx="914" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="914" y="224">PROJETOS</text>
+  <circle cx="1120" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="1120" y="224">PASSADO</text>
+ </g>
+</svg>
 </body></html>
