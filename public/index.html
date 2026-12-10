@@ -252,7 +252,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:700px){.eus{gap:7px 6px;justify-content:center;margin-top:20px}.eu{gap:5px;padding:6px 10px 6px 6px;box-shadow:3px 3px 0 #1b0b3a}.eu .ic{width:22px;height:22px;font-size:12px}.eu .tx{font-size:calc(var(--fs,17px)*.62)}.eu:nth-child(3n){margin-top:6px}.eu:nth-child(4n+1){margin-left:8px}}
 @keyframes pump{40%{transform:scale(1.18) rotate(-4deg)}}
 .spark{position:fixed;pointer-events:none;z-index:80;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .app{display:flex;flex-direction:column;background:#fff;color:var(--sf);border-radius:22px;overflow:hidden;text-decoration:none;border:4px solid var(--sf);box-shadow:8px 8px 0 var(--sf);transition:transform .25s,box-shadow .25s}
 .app:hover{transform:translate(-4px,-4px) rotate(-1deg)!important;box-shadow:12px 12px 0 var(--sf)}
 .app .im{aspect-ratio:16/10;overflow:hidden;border-bottom:4px solid var(--sf)}.app img{width:100%;height:100%;object-fit:cover}
@@ -756,7 +756,7 @@ const ST = [
     </ol>`, link: ['Ver o currículo completo ↗', 'https://curriculo.caiocaprioli.com.br/'] },
   { n: 'Projetos', c: '#ff4fa3', t: '#2a0636',
     p: 'Ideias, experimentos e outras coisas que saíram da minha cabeça e viraram sites. Tudo com IA, tudo de graça.',
-    x: `<ul class="pl"><li><b>8 apps no ar</b>: mapa astral, compatibilidade, Wrapped, GEO Radar, Minha Era e mais</li><li><b>Capricho impressa</b>: em 2024, vendi a ideia de imprimir a revista de novo, dez anos depois</li><li><b>Encontre sua natureza</b>: série em vídeo coordenada por mim, com drones e equipe gigante</li><li><b>Meu próprio CRM</b>: de organogramas e mailings a um sistema feito com o Claude</li></ul>` },
+    x: `<ul class="pl"><li><b>6 apps no ar</b>: Wrapped, mapa astral, Olha pra Cima, bolão e mais</li><li><b>Capricho impressa</b>: em 2024, vendi a ideia de imprimir a revista de novo, dez anos depois</li><li><b>Encontre sua natureza</b>: série em vídeo coordenada por mim, com drones e equipe gigante</li><li><b>Meu próprio CRM</b>: de organogramas e mailings a um sistema feito com o Claude</li></ul>` },
   { n: 'Passado', c: '#8b5cf6', t: '#fff4d6', x: `<div class="popeus" id="popeus"></div>`, p: 'Fim da linha! Antes de desembarcar, um pouco de tudo o que eu já fui (e ainda sou):' },
 ];
 const rail = $('#rail'), dot = $('#mdot'); let at = 0, busy = false;
@@ -995,11 +995,10 @@ const APPS = [
   ['IA vai dominar o mundo', 'Sua biografia não autorizada, por uma IA.', 'https://iavaidominaromundo.caiocaprioli.com.br/', 'ia-vai-dominar'],
   ['Bolão Grande Família', 'Futebol, família e a Copa Feminina de 2027.', 'https://grandefamilia.caiocaprioli.com.br/', 'grande-familia'],
   ['Currículo', 'Minha trajetória inteira, em um site.', 'https://curriculo.caiocaprioli.com.br/', 'curriculo'],
-  ['Compatibilidade', 'Como os signos combinam, com IA.', 'https://compatibilidade.caiocaprioli.com.br/', 'compatibilidade'],
 ];
 const dirs = ['l', 'u', 'z', 'r'];
 $('#mapps').innerHTML = APPS.map(([t, p, u], n) => `<a href="${u}" target="_blank" rel="noopener" style="--i:${n}"><b>${t}</b><span>${p}</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join('');
-$('#grid').innerHTML = APPS.map(([t, p, u, i], n) => `<a class="app rv ${dirs[n % 4]}${n === 0 ? ' feat' : ''}" style="--d:${200 + n * 90}" href="${u}" target="_blank" rel="noopener"><div class="im"><img src="img/${i}.jpg" alt="Tela do app ${t}" loading="lazy"></div><div class="tx"><b>${t}</b><small>${p}</small></div></a>`).join('');
+$('#grid').innerHTML = APPS.map(([t, p, u, i], n) => `<a class="app rv ${dirs[n % 4]}" style="--d:${200 + n * 90}" href="${u}" target="_blank" rel="noopener"><div class="im"><img src="img/${i}.jpg" alt="Tela do app ${t}" loading="lazy"></div><div class="tx"><b>${t}</b><small>${p}</small></div></a>`).join('');
 
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: .22 });
 document.querySelectorAll('.sec').forEach((s) => io.observe(s));
