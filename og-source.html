@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;background:#0e0e11;font-family:Inter,sans-serif;position:relative}
+.tiles{position:absolute;inset:0;background:
+ linear-gradient(#0e0e11 0 0) padding-box,
+ repeating-linear-gradient(0deg,#1b1b21 0 2px,transparent 2px 44px),repeating-linear-gradient(90deg,#1b1b21 0 2px,transparent 2px 88px);opacity:1}
+.tiles::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 60%,rgba(210,243,107,.16),transparent 55%),radial-gradient(ellipse at 10% 0%,rgba(139,92,246,.22),transparent 50%)}
+.lamp{position:absolute;top:0;height:12px;width:300px;border-radius:0 0 10px 10px;background:#f6ecdf;box-shadow:0 0 40px 10px rgba(246,236,223,.25)}
+.sign{position:absolute;left:60px;top:70px;width:700px;background:#111;border-radius:10px;padding:26px 34px 24px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.sign::before{content:"";position:absolute;left:0;right:0;top:12px;height:5px;background:#f6f6f6}
+.sign h1{font:800 70px/1 Inter;color:#fff;letter-spacing:-2px;margin-top:10px}
+.sign p{color:#cfcfd4;font:700 22px Inter;margin-top:12px}
+.dots{position:absolute;right:30px;top:40px;display:flex;gap:10px}
+.dots span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 32px Inter}
+.name{position:absolute;left:62px;top:315px;font:900 50px/1.02 Unbounded;letter-spacing:-2px;color:#f6ecdf}
+.name b{color:#d2f36b;font-weight:900}
+.tag{position:absolute;left:64px;top:440px;font:700 17px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#a9a9b3}
+.line{position:absolute;left:64px;right:420px;bottom:62px;height:10px;border-radius:5px;background:linear-gradient(90deg,#d2f36b,#ff8fc8,#a78bfa,#7dd3fc)}
+.line i{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#f6ecdf;border:5px solid #0e0e11;box-shadow:0 0 0 3px #f6ecdf}
+.line i.on{background:#d2f36b;box-shadow:0 0 0 3px #0e0e11,0 0 24px 6px rgba(210,243,107,.6);border-radius:9px;width:36px;height:36px;margin:-18px 0 0 -18px}
+.lbl{position:absolute;left:64px;right:420px;bottom:24px;display:flex;justify-content:space-between;font:700 13px 'JetBrains Mono';letter-spacing:.12em;color:#8a8a94}
+.door{position:absolute;right:70px;top:150px;width:300px;height:480px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#26324a,#1a2233);border:10px solid #c9ced6;border-bottom:0;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+.door::before,.door::after{content:"";position:absolute;top:0;bottom:0;width:22px;background:#aeb4bd}
+.door::before{left:-30px}.door::after{right:-30px}
+.caio{position:absolute;right:118px;bottom:16px;height:440px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+.bub{position:absolute;right:150px;top:62px;background:#f6ecdf;color:#0e0e11;font:800 22px/1.25 Inter;padding:16px 22px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.bub::after{content:"";position:absolute;right:96px;bottom:-14px;border:10px solid transparent;border-top:14px solid #f6ecdf;border-bottom:0}
+.url{position:absolute;right:70px;top:24px;font:700 15px 'JetBrains Mono';color:#d2f36b;letter-spacing:.06em}
+</style></head><body>
+<div class="tiles"></div>
+<div class="lamp" style="left:80px"></div><div class="lamp" style="left:820px"></div>
+<div class="url">caiocaprioli.com.br</div>
+<div class="sign"><div class="dots"><span style="background:#2f9e44">C</span><span style="background:#e03131">H</span><span style="background:#1c3fbf">C</span></div><h1>Linha CHC</h1><p>Embarque · sentido Passado</p></div>
+<div class="name">Caio Henrique<br><b>Caprioli</b></div>
+<div class="tag">jornalista · vendedor · apps (in)úteis</div>
+<div class="line"><i class="on" style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div>
+<div class="lbl"><span>EMBARQUE</span><span>PERFIL</span><span>CARREIRA</span><span>PROJETOS</span><span>PASSADO</span></div>
+<div class="door"></div>
+<img class="caio" src="caio.png">
+<div class="bub">E aí, bora<br>embarcar comigo?</div>
+</body></html>
