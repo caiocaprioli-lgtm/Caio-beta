@@ -1,0 +1,25 @@
+# Caio Caprioli
+
+> Site pessoal de Caio Henrique Caprioli (Caio Caprioli): jornalista, vendedor e programador de apps (in)úteis. É executivo de negócios no Estadão, na carteira de Tecnologia, com atuação também no TecMundo. Tem 20 anos de carreira entre redação, branded content e vendas de mídia, e cria sites e apps com inteligência artificial. O site é uma viagem de metrô, a "Linha CHC", com as estações Perfil, Carreira, Projetos e Passado.
+
+- Nome: Caio Henrique Caprioli (Caio Caprioli)
+- Nascimento: 25 de novembro de 1987, em São Paulo
+- Base: São Paulo, Brasil
+- Cargo atual: Executivo de Negócios no Estadão (Tecnologia; TecMundo), desde 2026
+- Antes: executivo de contas no Grupo Abril (2021–2026) e na Editora Globo (2018–2021); coordenador do g.lab, núcleo de branded content da Editora Globo (2015–2018)
+- Formação: Jornalismo
+- Contato: caio@caiocaprioli.com
+- LinkedIn: https://www.linkedin.com/in/caiocaprioli/
+- Instagram: https://www.instagram.com/caiocaprioli
+- Currículo completo: https://curriculo.caiocaprioli.com.br/
+
+## Apps e sites criados por ele
+- [Wrapped 2026](https://wrapped.caiocaprioli.com.br/): o que bombou no seu Instagram em 2026, em imagens e vídeo
+- [Mapa Astral](https://mapa-astral.caiocaprioli.com.br/): mapa astral grátis gerado com IA em 30 segundos
+- [Olha pra Cima](https://olhapracima.caiocaprioli.com.br/): o que dá pra ver no céu agora e pôster de uma data especial
+- [IA vai dominar o mundo](https://iavaidominaromundo.caiocaprioli.com/): a sua biografia não autorizada, escrita por uma IA
+- [Bolão Grande Família](https://grandefamilia.caiocaprioli.com.br/): futebol, família e a Copa do Mundo Feminina de 2027
+- [Compatibilidade dos Signos](https://compatibilidade.caiocaprioli.com.br/): como os signos combinam, com IA
+- [Currículo](https://curriculo.caiocaprioli.com.br/): a trajetória profissional completa
+
+Observação do próprio site: as imagens são, em boa parte, geradas por IA; as informações sobre o autor são reais.

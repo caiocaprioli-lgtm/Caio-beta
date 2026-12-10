@@ -1,7 +1,8 @@
-# Linha CHC — beta.caiocaprioli.com.br
+# caiocaprioli.com.br — Linha CHC
 
-Nova home de Caio Henrique Caprioli: abertura com bilhete, viagem de metrô por 5 estações e seções fixas.
+Site pessoal do Caio Caprioli: uma viagem de metrô pelas estações Perfil, Carreira, Projetos e Passado.
 
-- `public/` — site estático (index.html + imagens)
-- `wrangler.toml` — Cloudflare Worker `caio-beta` com assets e domínio beta.caiocaprioli.com.br
-- Deploy: `npx wrangler@4 deploy`
+- Produção: https://caiocaprioli.com.br (Cloudflare Worker `caiocaprioli-site` com assets em `public/`)
+- `worker.js`: www/http → https://caiocaprioli.com.br; `/caiosversion` → `/`
+- `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`: arquivos para buscadores e IAs
+- Deploy: `npx wrangler deploy`

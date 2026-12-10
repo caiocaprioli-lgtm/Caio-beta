@@ -1,0 +1,5 @@
+# caiocaprioli.com.br: aberto para buscadores e robôs de IA
+User-agent: *
+Allow: /
+
+Sitemap: https://caiocaprioli.com.br/sitemap.xml
