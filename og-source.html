@@ -4,61 +4,69 @@
 <style>
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:#0e0e11;font-family:Inter,sans-serif;position:relative;color:#f6ecdf}
-.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 10%,rgba(168,160,255,.20),transparent 50%),radial-gradient(ellipse at 85% 30%,rgba(255,143,200,.16),transparent 50%),radial-gradient(ellipse at 50% 70%,rgba(210,243,107,.08),transparent 60%)}
-.name{position:absolute;left:0;right:0;top:44px;text-align:center;font:900 86px/.9 Unbounded;letter-spacing:-.045em;text-transform:uppercase}
-.name span{display:block;width:max-content;margin:0 auto;-webkit-background-clip:text;background-clip:text;color:transparent}
-.l1{background-image:linear-gradient(90deg,#d2f36b,#7de8e0,#a8a0ff,#7de8e0)}
-.l2{background-image:linear-gradient(90deg,#ff8fc8,#ffb36b,#ffe27a,#ffb36b)}
-.l3{background-image:linear-gradient(90deg,#a8a0ff,#6f8bff,#7de8e0,#a8a0ff)}
-.tag{position:absolute;left:0;right:0;top:322px;text-align:center;font:700 19px 'JetBrains Mono';letter-spacing:.16em;text-transform:uppercase;color:#b9b9c4}
-.foot{position:absolute;left:0;right:0;bottom:0;height:232px;background:linear-gradient(180deg,#17171c,#0b0b0e);border-top:2px solid #26262d}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 20%,rgba(168,160,255,.18),transparent 50%),radial-gradient(ellipse at 80% 35%,rgba(210,243,107,.12),transparent 50%)}
+.name{position:absolute;left:54px;top:40px;font:900 110px/.86 Unbounded;letter-spacing:-.05em;text-transform:uppercase}
+.name span{display:block;width:max-content;-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:4px}
+.l1{background-image:linear-gradient(90deg,#d2f36b,#7de8e0,#a8a0ff)}
+.l2{background-image:linear-gradient(90deg,#ff8fc8,#ffb36b,#ffe27a)}
+.l3{background-image:linear-gradient(90deg,#a8a0ff,#6f8bff,#7de8e0)}
+.tag{position:absolute;left:60px;top:380px;font:700 18px 'JetBrains Mono';letter-spacing:.14em;text-transform:uppercase;color:#b9b9c4}
+/* bilhete */
+.ticket{position:absolute;right:36px;top:150px;display:flex;width:360px;height:164px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6));transform:rotate(-4deg)}
+.main{flex:1;display:flex;background:#f6ecdf;color:#0e0e11;border-radius:16px 0 0 16px;clip-path:polygon(0 0,100% 0,100% 4%,98.4% 8%,100% 12%,98.4% 16%,100% 20%,98.4% 24%,100% 28%,98.4% 32%,100% 36%,98.4% 40%,100% 44%,98.4% 48%,100% 52%,98.4% 56%,100% 60%,98.4% 64%,100% 68%,98.4% 72%,100% 76%,98.4% 80%,100% 84%,98.4% 88%,100% 92%,98.4% 96%,100% 100%,0 100%)}
+.main img{width:33%;height:100%;object-fit:cover;border-radius:16px 0 0 16px}
+.main .tx{flex:1;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.line{display:inline-flex;align-items:center;gap:6px;font:700 9px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase}
+.line i{width:12px;height:12px;border-radius:50%;background:#0e0e11;box-shadow:inset 0 0 0 3.5px #d2f36b}
+.main b{font:900 19px/1.05 Unbounded;letter-spacing:-.03em}
+dl{margin:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+dt{font:700 7.5px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;opacity:.5}dd{margin:0;font:700 11px 'JetBrains Mono'}
+.stub{width:24%;margin-left:-1%;background:#d2f36b;color:#0e0e11;border-radius:0 16px 16px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;clip-path:polygon(4.5% 0,100% 0,100% 100%,4.5% 100%,0 96%,4.5% 92%,0 88%,4.5% 84%,0 80%,4.5% 76%,0 72%,4.5% 68%,0 64%,4.5% 60%,0 56%,4.5% 52%,0 48%,4.5% 44%,0 40%,4.5% 36%,0 32%,4.5% 28%,0 24%,4.5% 20%,0 16%,4.5% 12%,0 8%,4.5% 4%)}
+.stub b{font:900 20px Unbounded;writing-mode:vertical-rl;transform:rotate(180deg)}
+.stub span{font:700 8px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.url{position:absolute;right:56px;top:28px;font:700 14px 'JetBrains Mono';letter-spacing:.08em;color:#d2f36b}
+/* rodapé */
+.foot{position:absolute;left:0;right:0;bottom:0;height:178px;background:linear-gradient(180deg,#17171c,#0b0b0e);border-top:2px solid #26262d}
 .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#f5c400 0 28px,#1a1a1f 28px 40px);opacity:.9}
-.frase{position:absolute;left:60px;top:34px;font:800 30px Inter;letter-spacing:-.02em}
-.frase b{color:#d2f36b}
-.sign{position:absolute;right:56px;top:26px;background:#111;border-radius:7px;padding:15px 18px 12px;display:flex;align-items:center;gap:16px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
-.sign::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:#f3f3f3}
-.sign h2{font:800 28px/1 Inter;color:#fff;letter-spacing:-1px;margin-top:4px}
-.sign i{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:800 17px Inter;font-style:normal;margin-left:5px}
-.url{position:absolute;right:60px;top:26px;font:700 14px 'JetBrains Mono';letter-spacing:.08em;color:#d2f36b}
+.sign{position:absolute;left:44px;top:40px;width:300px;background:#111;border-radius:8px;padding:20px 18px 14px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.sign::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:#f3f3f3}
+.sign h2{font:800 34px/1 Inter;color:#fff;letter-spacing:-1px}
+.sign p{font:700 13px Inter;color:#bdbdc4;margin-top:6px}
+.sign .d{position:absolute;right:14px;top:20px;display:flex;gap:4px}
+.sign .d i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 14px Inter;font-style:normal}
 svg{position:absolute;left:0;bottom:0}
 </style></head><body>
 <div class="glow"></div>
 <div class="url">caiocaprioli.com.br</div>
 <div class="name"><span class="l1">Caio</span><span class="l2">Henrique</span><span class="l3">Caprioli</span></div>
 <div class="tag">jornalista · vendedor · apps (in)úteis</div>
-<div class="foot">
- <div class="frase">Embarque nesta jornada <b>comigo!</b></div>
- <div class="sign"><h2>Linha CHC</h2><span><i style="background:#2f9e44">C</i><i style="background:#e03131">H</i><i style="background:#1c3fbf">C</i></span></div>
-</div>
-<svg width="1200" height="232" viewBox="0 0 1200 232">
+<div class="ticket"><div class="main"><img src="caio.jpg"><div class="tx"><span class="line"><i></i>Linha CHC · bilhete</span><b>Embarque nessa jornada</b><dl><div><dt>passageiro</dt><dd>você</dd></div><div><dt>origem</dt><dd>São Paulo</dd></div><div><dt>estações</dt><dd>5 paradas</dd></div><div><dt>validade</dt><dd>ida e volta</dd></div></dl></div></div><div class="stub"><b>CHC</b><span>ida e<br>volta</span></div></div>
+<div class="foot"><div class="sign"><div class="d"><i style="background:#2f9e44">C</i><i style="background:#e03131">H</i><i style="background:#1c3fbf">C</i></div><h2>Linha CHC</h2><p>Embarque · sentido Passado</p></div></div>
+<svg width="1200" height="178" viewBox="0 0 1200 178">
  <defs>
   <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#d2f36b"/><stop offset=".35" stop-color="#ff8fc8"/><stop offset=".65" stop-color="#a8a0ff"/><stop offset="1" stop-color="#7de8e0"/></linearGradient>
   <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f8"/><stop offset=".55" stop-color="#c9ced6"/><stop offset="1" stop-color="#8f97a3"/></linearGradient>
   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa3dc"/><stop offset="1" stop-color="#2f4f8a"/></linearGradient>
  </defs>
- <!-- trilho -->
- <rect x="40" y="181" width="1120" height="12" rx="6" fill="url(#ln)"/>
- <g fill="#2a2a31"><rect x="40" y="196" width="1120" height="3" rx="1.5"/></g>
- <!-- trem parado na Embarque -->
- <g transform="translate(64 96)">
-  <ellipse cx="160" cy="84" rx="170" ry="8" fill="#000" opacity=".5"/>
-  <path d="M8 6 Q8 0 14 0 H292 Q318 0 326 26 L332 60 Q333 70 322 70 H8 Z" fill="url(#body)"/>
-  <rect x="8" y="10" width="318" height="4" fill="#fff" opacity=".7"/>
-  <rect x="8" y="46" width="318" height="3" fill="#7a828e"/><rect x="8" y="52" width="318" height="2" fill="#7a828e"/>
-  <g fill="url(#glass)"><rect x="22" y="18" width="52" height="24" rx="5"/><rect x="128" y="18" width="52" height="24" rx="5"/><rect x="234" y="18" width="40" height="24" rx="5"/><path d="M290 18 H312 Q318 18 320 26 L323 42 H290 Z"/></g>
-  <g fill="#1d2430" stroke="#aab1bb" stroke-width="3"><rect x="84" y="14" width="34" height="54" rx="3"/><rect x="190" y="14" width="34" height="54" rx="3"/></g>
-  <line x1="101" y1="14" x2="101" y2="68" stroke="#aab1bb" stroke-width="2"/><line x1="207" y1="14" x2="207" y2="68" stroke="#aab1bb" stroke-width="2"/>
-  <circle cx="318" cy="52" r="4" fill="#ffe9a3"/>
-  <g fill="#222"><circle cx="40" cy="74" r="9"/><circle cx="66" cy="74" r="9"/><circle cx="262" cy="74" r="9"/><circle cx="288" cy="74" r="9"/></g>
-  <g fill="#9aa1ab"><circle cx="40" cy="74" r="3"/><circle cx="66" cy="74" r="3"/><circle cx="262" cy="74" r="3"/><circle cx="288" cy="74" r="3"/></g>
+ <rect x="350" y="128" width="810" height="12" rx="6" fill="url(#ln)"/>
+ <g transform="translate(372 46)">
+  <ellipse cx="150" cy="80" rx="160" ry="7" fill="#000" opacity=".5"/>
+  <path d="M8 6 Q8 0 14 0 H272 Q298 0 306 24 L312 58 Q313 68 302 68 H8 Z" fill="url(#body)"/>
+  <rect x="8" y="10" width="298" height="4" fill="#fff" opacity=".7"/>
+  <rect x="8" y="45" width="298" height="3" fill="#7a828e"/><rect x="8" y="51" width="298" height="2" fill="#7a828e"/>
+  <g fill="url(#glass)"><rect x="20" y="17" width="48" height="23" rx="5"/><rect x="120" y="17" width="48" height="23" rx="5"/><rect x="218" y="17" width="38" height="23" rx="5"/><path d="M272 17 H292 Q298 17 300 25 L303 40 H272 Z"/></g>
+  <g fill="#1d2430" stroke="#aab1bb" stroke-width="3"><rect x="78" y="13" width="32" height="53" rx="3"/><rect x="176" y="13" width="32" height="53" rx="3"/></g>
+  <line x1="94" y1="13" x2="94" y2="66" stroke="#aab1bb" stroke-width="2"/><line x1="192" y1="13" x2="192" y2="66" stroke="#aab1bb" stroke-width="2"/>
+  <circle cx="298" cy="51" r="4" fill="#ffe9a3"/>
+  <g fill="#222"><circle cx="36" cy="72" r="8.5"/><circle cx="60" cy="72" r="8.5"/><circle cx="244" cy="72" r="8.5"/><circle cx="268" cy="72" r="8.5"/></g>
+  <g fill="#9aa1ab"><circle cx="36" cy="72" r="3"/><circle cx="60" cy="72" r="3"/><circle cx="244" cy="72" r="3"/><circle cx="268" cy="72" r="3"/></g>
  </g>
- <!-- estações -->
- <g font-family="JetBrains Mono" font-weight="700" font-size="13" letter-spacing="1.6" fill="#9a9aa6" text-anchor="middle">
-  <rect x="210" y="169" width="36" height="36" rx="10" fill="#d2f36b" stroke="#0e0e11" stroke-width="5"/><text x="228" y="224" fill="#f6ecdf">EMBARQUE</text>
-  <circle cx="466" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="466" y="224">PERFIL</text>
-  <circle cx="690" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="690" y="224">CARREIRA</text>
-  <circle cx="914" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="914" y="224">PROJETOS</text>
-  <circle cx="1120" cy="187" r="13" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="1120" y="224">PASSADO</text>
+ <g font-family="JetBrains Mono" font-weight="700" font-size="12" letter-spacing="1.5" fill="#9a9aa6" text-anchor="middle">
+  <rect x="508" y="116" width="36" height="36" rx="10" fill="#d2f36b" stroke="#0e0e11" stroke-width="5"/><text x="526" y="170" fill="#f6ecdf">EMBARQUE</text>
+  <circle cx="720" cy="134" r="12" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="720" y="170">PERFIL</text>
+  <circle cx="860" cy="134" r="12" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="860" y="170">CARREIRA</text>
+  <circle cx="1000" cy="134" r="12" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="1000" y="170">PROJETOS</text>
+  <circle cx="1130" cy="134" r="12" fill="#f6ecdf" stroke="#0e0e11" stroke-width="5"/><text x="1130" y="170">PASSADO</text>
  </g>
 </svg>
 </body></html>
