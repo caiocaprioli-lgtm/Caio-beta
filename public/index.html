@@ -119,6 +119,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .lamp{animation:flick 7s infinite}
 @keyframes flick{0%,95%,100%{opacity:1}96%{opacity:.3}97%{opacity:1}98%{opacity:.5}}
 .win{transition:fill-opacity .08s}
+.paused .pax,.paused .pax .bobber,.paused .idle,.paused .tWin,.paused .neon{animation-play-state:paused!important}
 .pax{animation:walkx var(--d) linear infinite;animation-delay:var(--w)}
 @keyframes walkx{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
 .pax .bobber{animation:bobp .25s ease-in-out infinite alternate}
@@ -126,7 +127,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .neon{animation:neon 4s infinite}
 .cursor{animation:blinkc 1s steps(1) infinite}@keyframes blinkc{50%{opacity:0}}
 @keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
-#tunnel{opacity:0;transition:opacity .3s;pointer-events:none}.tWin{animation:twin .5s steps(2) infinite}@keyframes twin{50%{opacity:.6}}#tunnel.on{animation:tshk .12s linear infinite}@keyframes tshk{50%{transform:translateY(1.5px)}}
+#tunnel{opacity:0;transition:opacity .3s;pointer-events:none}.tWin{animation:twin .5s steps(2) infinite}@keyframes twin{50%{opacity:.6}}
 #tunnel.on{opacity:1}
 
 /* popup */
@@ -394,18 +395,18 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
      <radialGradient id="tLamp"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient>
      <linearGradient id="tShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".22" stop-color="#000" stop-opacity=".15"/><stop offset=".55" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient>
      <linearGradient id="tVig" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".8"/></linearGradient>
-     <filter id="tBlur" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="6 0"/></filter>
-     <filter id="tSoft"><feGaussianBlur stdDeviation="14"/></filter>
+     
+     <radialGradient id="tWinG"><stop offset="0" stop-color="#cfe2ff" stop-opacity=".9"/><stop offset=".6" stop-color="#cfe2ff" stop-opacity=".35"/><stop offset="1" stop-color="#cfe2ff" stop-opacity="0"/></radialGradient><linearGradient id="tUnder" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
     </defs>
     <rect width="1600" height="760" fill="#202024"/>
-    <g id="tl" filter="url(#tBlur)"><rect width="3200" height="560" fill="url(#tBrk)"/><rect x="0" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="46" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="400" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="446" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="800" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="846" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="1200" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="1246" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="1600" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="1646" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="2000" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="2046" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="2400" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="2446" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="2800" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="2846" y="0" width="10" height="560" fill="#000" opacity=".35"/><ellipse cx="200" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="178" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="172" y="216" width="56" height="6" rx="3" fill="#3a3530"/><ellipse cx="1000" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="978" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="972" y="216" width="56" height="6" rx="3" fill="#3a3530"/><ellipse cx="1800" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="1778" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="1772" y="216" width="56" height="6" rx="3" fill="#3a3530"/><ellipse cx="2600" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="2578" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="2572" y="216" width="56" height="6" rx="3" fill="#3a3530"/>
+    <g id="tl" opacity=".92"><rect width="3200" height="560" fill="url(#tBrk)"/><rect x="0" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="46" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="400" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="446" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="800" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="846" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="1200" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="1246" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="1600" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="1646" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="2000" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="2046" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="2400" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="2446" y="0" width="10" height="560" fill="#000" opacity=".35"/><rect x="2800" y="0" width="46" height="560" fill="url(#tRib)"/><rect x="2846" y="0" width="10" height="560" fill="#000" opacity=".35"/><ellipse cx="200" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="178" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="172" y="216" width="56" height="6" rx="3" fill="#3a3530"/><ellipse cx="1000" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="978" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="972" y="216" width="56" height="6" rx="3" fill="#3a3530"/><ellipse cx="1800" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="1778" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="1772" y="216" width="56" height="6" rx="3" fill="#3a3530"/><ellipse cx="2600" cy="230" rx="150" ry="110" fill="url(#tLamp)"/><rect x="2578" y="220" width="44" height="18" rx="5" fill="#ffd27a"/><rect x="2572" y="216" width="56" height="6" rx="3" fill="#3a3530"/>
      <g stroke="#141416" stroke-linecap="round"><line x1="0" y1="250" x2="3200" y2="250" stroke-width="7"/><line x1="0" y1="262" x2="3200" y2="262" stroke-width="5"/><line x1="0" y1="272" x2="3200" y2="272" stroke-width="4" stroke="#1d2a1f"/></g><rect x="100" y="252" width="6" height="22" fill="#151517"/><rect x="300" y="252" width="6" height="22" fill="#151517"/><rect x="500" y="252" width="6" height="22" fill="#151517"/><rect x="700" y="252" width="6" height="22" fill="#151517"/><rect x="900" y="252" width="6" height="22" fill="#151517"/><rect x="1100" y="252" width="6" height="22" fill="#151517"/><rect x="1300" y="252" width="6" height="22" fill="#151517"/><rect x="1500" y="252" width="6" height="22" fill="#151517"/><rect x="1700" y="252" width="6" height="22" fill="#151517"/><rect x="1900" y="252" width="6" height="22" fill="#151517"/><rect x="2100" y="252" width="6" height="22" fill="#151517"/><rect x="2300" y="252" width="6" height="22" fill="#151517"/><rect x="2500" y="252" width="6" height="22" fill="#151517"/><rect x="2700" y="252" width="6" height="22" fill="#151517"/><rect x="2900" y="252" width="6" height="22" fill="#151517"/><rect x="3100" y="252" width="6" height="22" fill="#151517"/><g transform="translate(560 300)"><rect width="70" height="40" rx="4" fill="#d9d4c7" opacity=".55"/><text x="35" y="27" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="18" fill="#2a2a2e" opacity=".8">CHC</text></g><g transform="translate(2160 300)"><rect width="70" height="40" rx="4" fill="#d9d4c7" opacity=".55"/><text x="35" y="27" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="18" fill="#2a2a2e" opacity=".8">CHC</text></g><g transform="translate(1360 300)"><rect width="70" height="40" rx="4" fill="#d9d4c7" opacity=".55"/><text x="35" y="27" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="18" fill="#2a2a2e" opacity=".8">↧</text></g><g transform="translate(2960 300)"><rect width="70" height="40" rx="4" fill="#d9d4c7" opacity=".55"/><text x="35" y="27" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="18" fill="#2a2a2e" opacity=".8">↧</text></g>
      <rect y="560" width="3200" height="200" fill="#0e0e10"/><g fill="#26262a"><rect x="0" y="640" width="26" height="70" rx="3"/><rect x="64" y="640" width="26" height="70" rx="3"/><rect x="128" y="640" width="26" height="70" rx="3"/><rect x="192" y="640" width="26" height="70" rx="3"/><rect x="256" y="640" width="26" height="70" rx="3"/><rect x="320" y="640" width="26" height="70" rx="3"/><rect x="384" y="640" width="26" height="70" rx="3"/><rect x="448" y="640" width="26" height="70" rx="3"/><rect x="512" y="640" width="26" height="70" rx="3"/><rect x="576" y="640" width="26" height="70" rx="3"/><rect x="640" y="640" width="26" height="70" rx="3"/><rect x="704" y="640" width="26" height="70" rx="3"/><rect x="768" y="640" width="26" height="70" rx="3"/><rect x="832" y="640" width="26" height="70" rx="3"/><rect x="896" y="640" width="26" height="70" rx="3"/><rect x="960" y="640" width="26" height="70" rx="3"/><rect x="1024" y="640" width="26" height="70" rx="3"/><rect x="1088" y="640" width="26" height="70" rx="3"/><rect x="1152" y="640" width="26" height="70" rx="3"/><rect x="1216" y="640" width="26" height="70" rx="3"/><rect x="1280" y="640" width="26" height="70" rx="3"/><rect x="1344" y="640" width="26" height="70" rx="3"/><rect x="1408" y="640" width="26" height="70" rx="3"/><rect x="1472" y="640" width="26" height="70" rx="3"/><rect x="1536" y="640" width="26" height="70" rx="3"/><rect x="1600" y="640" width="26" height="70" rx="3"/><rect x="1664" y="640" width="26" height="70" rx="3"/><rect x="1728" y="640" width="26" height="70" rx="3"/><rect x="1792" y="640" width="26" height="70" rx="3"/><rect x="1856" y="640" width="26" height="70" rx="3"/><rect x="1920" y="640" width="26" height="70" rx="3"/><rect x="1984" y="640" width="26" height="70" rx="3"/><rect x="2048" y="640" width="26" height="70" rx="3"/><rect x="2112" y="640" width="26" height="70" rx="3"/><rect x="2176" y="640" width="26" height="70" rx="3"/><rect x="2240" y="640" width="26" height="70" rx="3"/><rect x="2304" y="640" width="26" height="70" rx="3"/><rect x="2368" y="640" width="26" height="70" rx="3"/><rect x="2432" y="640" width="26" height="70" rx="3"/><rect x="2496" y="640" width="26" height="70" rx="3"/><rect x="2560" y="640" width="26" height="70" rx="3"/><rect x="2624" y="640" width="26" height="70" rx="3"/><rect x="2688" y="640" width="26" height="70" rx="3"/><rect x="2752" y="640" width="26" height="70" rx="3"/><rect x="2816" y="640" width="26" height="70" rx="3"/><rect x="2880" y="640" width="26" height="70" rx="3"/><rect x="2944" y="640" width="26" height="70" rx="3"/><rect x="3008" y="640" width="26" height="70" rx="3"/><rect x="3072" y="640" width="26" height="70" rx="3"/><rect x="3136" y="640" width="26" height="70" rx="3"/></g>
     </g>
     <rect y="600" width="1600" height="8" fill="#8d959f" opacity=".7"/><rect y="600" width="1600" height="2" fill="#e3e8ee" opacity=".8"/><rect y="690" width="1600" height="8" fill="#8d959f" opacity=".5"/>
     <rect width="1600" height="760" fill="url(#tShade)"/>
-    <g class="tWin" filter="url(#tSoft)" fill="#cfe2ff"><rect x="60" y="330" width="200" height="120" rx="20" opacity=".2"/><rect x="450" y="330" width="200" height="120" rx="20" opacity=".2"/><rect x="840" y="330" width="200" height="120" rx="20" opacity=".2"/><rect x="1230" y="330" width="200" height="120" rx="20" opacity=".2"/></g>
-    <rect y="500" width="1600" height="70" fill="#000" opacity=".55" filter="url(#tSoft)"/>
+    <g class="tWin" fill="url(#tWinG)"><rect x="60" y="330" width="200" height="120" rx="20" opacity=".4"/><rect x="450" y="330" width="200" height="120" rx="20" opacity=".4"/><rect x="840" y="330" width="200" height="120" rx="20" opacity=".4"/><rect x="1230" y="330" width="200" height="120" rx="20" opacity=".4"/></g>
+    <rect y="480" width="1600" height="110" fill="url(#tUnder)"/>
     <rect width="1600" height="760" fill="url(#tVig)"/>
    </g>
   </svg>
@@ -558,7 +559,7 @@ function fit() {
   const sub = open.querySelector('.sub'); sub.style.fontSize = ''; const sw = sub.scrollWidth, avail = innerWidth - 24; if (sw > avail) sub.style.fontSize = (parseFloat(getComputedStyle(sub).fontSize) * avail / sw).toFixed(2) + 'px';
 }
 let t0 = performance.now();
-(function holo(now) { lines.forEach((ln, i) => ln.style.setProperty('--sh', ((now - t0) / 1000 * SPD[i % SPD.length] * (i % 2 ? -1 : 1)) % (ln._lw * 2 || 1) + 'px')); requestAnimationFrame(holo); })(t0);
+(function holo(now) { requestAnimationFrame(holo); if (!inicioVis) return; lines.forEach((ln, i) => ln.style.setProperty('--sh', ((now - t0) / 1000 * SPD[i % SPD.length] * (i % 2 ? -1 : 1)) % (ln._lw * 2 || 1) + 'px')); })(t0);
 // olho de peixe: a letra perto do cursor cresce
 let fe = null;
 open.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; fe = [e.clientX, e.clientY]; requestAnimationFrame(peixe); });
@@ -614,7 +615,7 @@ function sprite(parent, name, x, y, h, flip, cls, vars, src) {
 // multidão andando pela plataforma (mais longe = menor e mais acima)
 const crowd = $('#crowd'), gente = [];
 const altura = (y) => 112 + (y - 575) * .4; // perspectiva: mais perto da tela = maior
-for (let k = 0; k < 14; k++) gente.push({ k, y: 578 + (k * 37) % 150 });
+const NG = innerWidth < 700 ? 7 : 10; for (let k = 0; k < NG; k++) gente.push({ k, y: 578 + (k * 53) % 150 });
 gente.sort((a, b) => a.y - b.y).forEach(({ k, y }) => {
   const dir = k % 3 === 0 ? -1 : 1, h = altura(y), d = 16 + (k * 37) % 12;
   const vars = `--d:${d}s;--w:${-(k * 2.9) % d}s;--from:${dir > 0 ? -150 : 1750}px;--to:${dir > 0 ? 1750 : -150}px`;
@@ -697,22 +698,23 @@ function rasterizar(txt) {
 }
 function ledBuild(v) {
   const g = document.getElementById('led'); if (!g) return;
-  const pitch = v.vw < 900 ? 3.2 : 3.8, rows = 10, pw = Math.min(v.vw - 70, 780), cols = Math.floor((pw - 14) / pitch), w = cols * pitch + 14, h = rows * pitch + 14, x0 = 800 - w / 2, y0 = 206;
-  let html = `<rect x="${x0 - 3}" y="${y0 - 3}" width="${w + 6}" height="${h + 6}" rx="5" fill="#2b2a31"/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="#07070a"/><g>`;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) html += `<circle cx="${x0 + 7 + c * pitch + pitch / 2}" cy="${y0 + 7 + r * pitch + pitch / 2}" r="${pitch * .38}" fill="#1c1712"/>`;
-  g.innerHTML = html + '</g>';
-  const dots = [...g.querySelectorAll('g circle')];
-  L = { dots, rows, cols, state: new Array(dots.length).fill(false), fi: L ? L.fi : 0, off: 0, last: 0 };
+  const pitch = v.vw < 900 ? 3.2 : 3.8, rows = 10, pw = Math.min(v.vw - 70, 780), cols = Math.floor((pw - 14) / pitch), w = cols * pitch + 14, h = rows * pitch + 14, x0 = 800 - w / 2, y0 = 206, r = pitch * .38;
+  // grade apagada = 1 retângulo com padrão; acesos = 1 único path (muito mais leve que milhares de círculos)
+  g.innerHTML = `<defs><pattern id="ledp" x="${x0 + 7}" y="${y0 + 7}" width="${pitch}" height="${pitch}" patternUnits="userSpaceOnUse"><circle cx="${pitch / 2}" cy="${pitch / 2}" r="${r}" fill="#1c1712"/></pattern></defs><rect x="${x0 - 3}" y="${y0 - 3}" width="${w + 6}" height="${h + 6}" rx="5" fill="#2b2a31"/><rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="3" fill="#07070a"/><rect x="${x0 + 7}" y="${y0 + 7}" width="${cols * pitch}" height="${rows * pitch}" fill="url(#ledp)"/><path id="ledon" d=""/>`;
+  L = { on: g.querySelector('#ledon'), rows, cols, pitch, r, ox: x0 + 7 + pitch / 2, oy: y0 + 7 + pitch / 2, fi: L ? L.fi : 0, off: 0, last: 0 };
   ledFrase();
 }
-function ledFrase() { L.txt = rasterizar(FRASES[L.fi % FRASES.length]); L.cor = LEDC[L.fi % LEDC.length]; L.off = 0; L.dots.forEach((d) => d.setAttribute('fill', '#1c1712')); L.state.fill(false); L.dots.forEach((d) => d.removeAttribute('filter')); }
+function ledFrase() { L.txt = rasterizar(FRASES[L.fi % FRASES.length]); L.cor = LEDC[L.fi % LEDC.length]; L.off = 0; L.on.setAttribute('fill', L.cor); L.on.setAttribute('d', ''); }
+var metroVis = true, inicioVis = true;
 (function ledLoop(now) {
   requestAnimationFrame(ledLoop);
-  if (!L || wallAt !== 0 || !document.getElementById('led') || now - L.last < 38) return; L.last = now;
+  if (!metroVis || !L || wallAt !== 0 || !L.on.isConnected || now - L.last < 45) return; L.last = now;
   L.off++;
   const start = L.off - L.cols; // texto entra pela direita
   if (start > L.txt.length + 4) { L.fi++; ledFrase(); return; }
-  for (let c = 0; c < L.cols; c++) { const src = L.txt[start + c]; for (let r = 0; r < L.rows; r++) { const on = !!(src && src[r]), i = r * L.cols + c; if (on !== L.state[i]) { L.state[i] = on; L.dots[i].setAttribute('fill', on ? L.cor : '#1c1712'); } } }
+  const r = L.r, d2 = r * 2; let d = '';
+  for (let c = 0; c < L.cols; c++) { const src = L.txt[start + c]; if (!src) continue; const x = L.ox + c * L.pitch - r; for (let k = 0; k < L.rows; k++) if (src[k]) { const y = L.oy + k * L.pitch; d += `M${x.toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${d2} 0a${r} ${r} 0 1 0 ${-d2} 0`; } }
+  L.on.setAttribute('d', d);
 })(0);
 
 const wall = $('#wall'); function setWall(i) { wallAt = i; const v = vis(); wall.innerHTML = WALLS[i](v); if (i === 0) ledBuild(v); const k = Math.min(1, (v.vw - 24) / 600); document.getElementById('sign').setAttribute('transform', `translate(800 ${110 - (1 - k) * 40}) scale(${k.toFixed(3)})`); }
@@ -856,6 +858,9 @@ $('#pop').addEventListener('click', (e) => {
 });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
 function resizeScene() { setWall(wallAt); }
+// economia: animações do metrô e do nome só rodam quando estão na tela
+new IntersectionObserver(([e]) => { metroVis = e.isIntersecting; scene.classList.toggle('paused', !metroVis); const sv = scene.querySelector('svg'); if (sv && sv.pauseAnimations) metroVis ? sv.unpauseAnimations() : sv.pauseAnimations(); }).observe(document.getElementById('metro'));
+new IntersectionObserver(([e]) => { inicioVis = e.isIntersecting; }).observe(document.getElementById('inicio'));
 // trava de rolagem: só o bilhete (ou "pular a viagem") libera a 1ª tela, e só o fim da viagem (ou pular) libera o metrô
 let travado = false;
 function travar(on) { travado = on; document.documentElement.classList.toggle('lock', on); }
