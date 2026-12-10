@@ -449,11 +449,6 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
   <p class="k rv u">estação · projetos</p>
   <h2 data-split>Apps<br>(in)úteis</h2>
   <div class="grid" id="grid"></div>
-  <div class="extra">
-   <a class="rv u" style="--d:900" href="https://capricho.abril.com.br/identidade/capricho-retoma-revista-impressa-semestral-apos-dez-anos-100-online/" target="_blank" rel="noopener"><b>Capricho impressa ↗</b><small>Em 2024, dez anos após a última edição impressa, vendi a ideia de imprimir a revista de novo. Foi sucesso!</small></a>
-   <a class="rv u" style="--d:980" href="https://www.youtube.com/playlist?list=PLq0JLuKw-1JY-c0IcaVTgbTsY_JGs_vHj" target="_blank" rel="noopener"><b>Encontre sua natureza ↗</b><small>Série em vídeo coordenada por mim, com captação em várias regiões do país, drones e uma equipe gigante.</small></a>
-   <a class="rv u" style="--d:1060" href="https://caiocaprioli.com/caiosversion" target="_blank" rel="noopener"><b>Caio's Version ↗</b><small>Meu humor mais nonsense, num site só pra isso.</small></a>
-  </div>
  </div>
  <button class="down" type="button" data-next aria-label="Próxima seção">↓</button>
 </section>
@@ -859,7 +854,7 @@ function estado() {
   if (quer !== travado) travar(quer);
 }
 let eT; addEventListener('scroll', () => { clearTimeout(eT); eT = setTimeout(estado, 90); }, { passive: true });
-function pularViagem(fim) { liberado = true; fechar(); travar(false); document.getElementById('perfil').scrollIntoView({ behavior: 'smooth' }); }
+function pularViagem(fim) { if (typeof libera === 'function') libera(); liberado = true; fechar(); travar(false); document.getElementById('perfil').scrollIntoView({ behavior: 'smooth' }); }
 estado(); addEventListener('load', estado); addEventListener('pageshow', estado);
 $('#skip2').onclick = () => pularViagem();
 new ResizeObserver(() => { back.style.setProperty('--gw', go.offsetWidth + 'px'); back.style.setProperty('--gh', go.offsetHeight + 'px'); }).observe(go);
@@ -906,6 +901,27 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.class
 /* ---------- seções: setas, títulos, apps, parallax ---------- */
 const order = ['inicio', 'metro', 'perfil', 'carreira', 'apps', 'passado', 'contato', 'rodape'];
 document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => { const i = order.indexOf(b.closest('section').id); document.getElementById(order[i + 1]).scrollIntoView({ behavior: 'smooth' }); }));
+
+// seções presas: dá pra rolar dentro de cada uma, mas a próxima só aparece pelo botão ↓ (ou pelo menu)
+const PAGES = ['perfil', 'carreira', 'apps', 'passado', 'contato'].map((id) => document.getElementById(id));
+let cur = null, navegando = false, nt = 0;
+function faixa(k) { const el = PAGES[k], top = el.offsetTop, fim = k === PAGES.length - 1 ? document.documentElement.scrollHeight : el.offsetTop + el.offsetHeight; return [top, Math.max(top, fim - innerHeight)]; }
+function qual() { const m = scrollY + innerHeight * .5; if (scrollY < PAGES[0].offsetTop - innerHeight * .5) return null; let k = 0; PAGES.forEach((el, i) => { if (el.offsetTop <= m) k = i; }); return k; }
+function libera() { navegando = true; clearTimeout(nt); nt = setTimeout(() => { navegando = false; cur = qual(); }, 1600); }
+addEventListener('scroll', () => {
+  if (navegando) { clearTimeout(nt); nt = setTimeout(() => { navegando = false; cur = qual(); }, 220); return; }
+  if (travado) return;
+  if (cur === null) { cur = qual(); return; }
+  if (scrollY < PAGES[0].offsetTop - innerHeight * .5) { cur = null; return; }
+  const [a, b] = faixa(cur);
+  if (scrollY > b + 1 || scrollY < a - 1) scrollTo({ top: Math.min(b, Math.max(a, scrollY)), behavior: 'instant' });
+}, { passive: true });
+const naBorda = (d) => { if (navegando || travado || cur === null) return false; const [a, b] = faixa(cur); return (d > 0 && scrollY >= b - 1) || (d < 0 && scrollY <= a + 1); };
+addEventListener('wheel', (e) => { if (!livre(e.target) && naBorda(e.deltaY)) e.preventDefault(); }, { passive: false });
+let ty0 = 0; addEventListener('touchstart', (e) => { ty0 = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', (e) => { if (!livre(e.target) && naBorda(ty0 - e.touches[0].clientY)) e.preventDefault(); }, { passive: false });
+addEventListener('keydown', (e) => { const d = { ArrowDown: 1, PageDown: 1, ' ': 1, End: 1, ArrowUp: -1, PageUp: -1, Home: -1 }[e.key]; if (d && !/INPUT|TEXTAREA/.test(e.target.tagName) && naBorda(d)) e.preventDefault(); });
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"], [data-next], #skip, #skip2, [data-pular], [data-desce], .map .st')) libera(); }, true);
 document.querySelectorAll('[data-split]').forEach((h) => { let i = 0; h.innerHTML = h.innerHTML.split(/<br>/).map((ln) => ln.split(' ').map((w) => `<span class="w"><span style="--i:${i++}">${w}</span></span>`).join(' ')).join('<br>'); });
 const APPS = [
   ['Wrapped 2026', 'O que bombou no seu Instagram em 2026.', 'https://wrapped.caiocaprioli.com.br/', 'wrapped'],
