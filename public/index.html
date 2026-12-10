@@ -858,7 +858,7 @@ function abrir(i) {
   $('#pop').style.setProperty('--pc', s.c); $('#pop').style.setProperty('--pt', s.t);
   $('#card').innerHTML = `<button class="x" type="button" data-fechar aria-label="Fechar">✕</button><div class="hd"><div><p class="k">estação</p><div class="num">0${i}</div></div>${FACES[i] ? `<span class="facec"><img src="img/p/${FACES[i]}.webp?v=4" alt="" width="266" height="291"></span>` : ''}</div><h3>${s.n}</h3><p>${s.p}</p>${s.x || ''}${s.link ? `<a class="plk" href="${s.link[1]}" target="_blank" rel="noopener">${s.link[0]}</a>` : ''}
   <div class="row">${last ? '<button type="button" data-desce>Desembarcar ↓</button>' : `<button type="button" data-seguir>Próxima: ${ST[i + 1].n}</button><button class="ghost" type="button" data-pular>Pular viagem</button>`}</div>`;
-  if (last) { const pe = $('#popeus'), src = [...document.querySelectorAll('#eus .eu')].sort(() => Math.random() - .5).slice(0, 14); src.forEach((b, k) => { const c = b.cloneNode(true); c.style.setProperty('--rot', ((k * 41) % 13 - 6) + 'deg'); pe.appendChild(c); }); }
+  if (last) { const pe = $('#popeus'), src = [...document.querySelectorAll('#eus .eu')].sort(() => Math.random() - .5).slice(0, 14); src.forEach((b, k) => { const c = b.cloneNode(true); c.style.setProperty('--rot', ((k * 41) % 13 - 6) + 'deg'); pe.appendChild(c); }); const cd = pe.closest('.card') || $('#card'); const fit = () => { while (cd && cd.scrollHeight > cd.clientHeight + 1 && pe.children.length > 4) pe.lastElementChild.remove(); }; fit(); requestAnimationFrame(fit); setTimeout(fit, 350); }
   $('#pop').classList.add('on'); travar(true); $('#card').scrollTop = 0;
 }
 function fechar() { $('#pop').classList.remove('on'); if (typeof estado === 'function') estado(); }
