@@ -1,0 +1,35 @@
+name = "caiocaprioli-dominio"
+main = "worker.js"
+compatibility_date = "2026-12-07"
+workers_dev = false
+
+services = [
+  { binding = "GRANDEFAMILIA", service = "grandefamilia" },
+  { binding = "GEO", service = "geo-radar" },
+  { binding = "COMPAT", service = "compatibilidade" },
+  { binding = "TECHCAIO", service = "techcaio" },
+  { binding = "IAVDM", service = "iavaidominaromundo" },
+]
+
+routes = [
+  { pattern = "grandefamilia.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "geo.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "mapa-astral.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "compatibilidade.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "techcaio.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "iavaidominaromundo.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "estrelas.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "olhapracima.caiocaprioli.com.br/*", zone_name = "caiocaprioli.com.br" },
+  { pattern = "www.curriculo.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.wrapped.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.olhapracima.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.estrelas.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.era.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.geo.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.mapa-astral.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.compatibilidade.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.grandefamilia.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.techcaio.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.iavaidominaromundo.caiocaprioli.com.br", custom_domain = true },
+  { pattern = "www.carteira.caiocaprioli.com.br", custom_domain = true },
+]
