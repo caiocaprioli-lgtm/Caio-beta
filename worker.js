@@ -64,6 +64,8 @@ export default {
       else if (/\.(webp|jpe?g|png|gif|svg|ico)$/i.test(url.pathname)) h.set('Cache-Control', 'public, max-age=604800');
       else h.set('Cache-Control', 'public, max-age=0, must-revalidate');
     }
+    // fontes liberadas para os apps em *.caiocaprioli.com.br (a 404 dos apps usa as fontes da home)
+    if (url.pathname.startsWith('/fonts/')) h.set('Access-Control-Allow-Origin', '*');
     // página de erro: status 404 de verdade e fora do índice
     if (res.status === 404) { h.set('X-Robots-Tag', 'noindex'); h.set('Cache-Control', 'public, max-age=300'); }
     const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
