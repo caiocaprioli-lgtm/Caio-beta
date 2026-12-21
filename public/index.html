@@ -179,6 +179,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 
 /* SEÇÕES FIXAS */
 .sec{display:flex;flex-direction:column;justify-content:center;padding:90px clamp(18px,5vw,72px) 110px;background:#0e0e11;color:var(--sf)}
+@supports (height:100lvh){.sec{--bar:calc(100lvh - 100svh);min-height:100lvh;padding-bottom:calc(110px + var(--bar))}.sec>.down{bottom:calc(22px + var(--bar))}}
 .sec>.fill{position:absolute;inset:0;background:var(--sb);clip-path:circle(var(--r,0%) at 50% 100%);pointer-events:none}
 .sec>.fill+*{}
 .lay{position:absolute;inset:-25% 0;pointer-events:none;will-change:transform}
@@ -264,7 +265,7 @@ html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
 .spot small{display:block;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}.spot b{display:block;font:900 26px/1.1 var(--wide);letter-spacing:-.03em;margin:4px 0}.spot em{font-style:normal;font-weight:700;font-size:14px}
 .spot .eq{display:flex;align-items:flex-end;gap:4px;height:44px;flex:none;width:46px;padding:0 4px}.spot .eq i{flex:1;background:#06260f;border-radius:3px;animation:eq 1s ease-in-out infinite alternate}.spot .eq i:nth-child(2){animation-delay:-.4s}.spot .eq i:nth-child(3){animation-delay:-.7s}.spot .eq i:nth-child(4){animation-delay:-.2s}
 @keyframes eq{from{height:18%}to{height:100%}}
-@media (max-width:700px){.eus{gap:7px 6px;justify-content:center;margin-top:20px}.eu{gap:5px;padding:6px 10px 6px 6px;box-shadow:3px 3px 0 #1b0b3a}.eu .ic{width:22px;height:22px;font-size:12px}.eu .tx{font-size:calc(var(--fs,17px)*.62)}.eu:nth-child(3n){margin-top:6px}.eu:nth-child(4n+1){margin-left:8px}}
+@media (max-width:700px){.eus{gap:7px 6px;justify-content:center;margin-top:20px}.eu{gap:5px;padding:6px 10px 6px 6px;box-shadow:3px 3px 0 #1b0b3a}.eu .ic{width:22px;height:22px;font-size:12px}.eu .tx{font-size:calc(var(--fs,17px)*.56)}.eu:nth-child(3n){margin-top:6px}.eu:nth-child(4n+1){margin-left:8px}}
 @keyframes pump{40%{transform:scale(1.18) rotate(-4deg)}}
 .spark{position:fixed;pointer-events:none;z-index:80;font-size:18px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
