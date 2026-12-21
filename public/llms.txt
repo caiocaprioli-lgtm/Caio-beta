@@ -7,11 +7,17 @@
 - Base: São Paulo, Brasil
 - Cargo atual: Executivo de Negócios no Estadão (Tecnologia; TecMundo), desde 2026
 - Antes: executivo de contas no Grupo Abril (2021–2026) e na Editora Globo (2018–2021); coordenador do g.lab, núcleo de branded content da Editora Globo (2015–2018)
-- Formação: Jornalismo
+- Formação: Comunicação Social com ênfase em Jornalismo, USCS - Universidade de São Caetano do Sul (2006–2009)
 - Contato: caio@caiocaprioli.com
 - LinkedIn: https://www.linkedin.com/in/caiocaprioli/
 - Instagram: https://www.instagram.com/caiocaprioli
-- Currículo completo: https://curriculo.caiocaprioli.com.br/
+- Currículo completo: https://curriculo.caiocaprioli.com.br/ (versão em texto: https://curriculo.caiocaprioli.com.br/llms.txt)
+
+## Sobre ele (o que aparece nas estações da viagem)
+- Perfil: sagitariano com Lua em Touro. Desde pequeno se encanta com tecnologia: começou com um Pentium rodando DOS e montou computadores com coolers brilhantes e barulhentos. Jornalista de formação; virou executivo de negócios depois dos 30, "no retorno de Saturno". Fã de Taylor Swift, Avril Lavigne e Wicked; viciado em IoT, IA e espaço. Fala inglês e espanhol.
+- Carreira: 20 anos entre redação, branded content e vendas, em 4 casas de mídia. Antes das grandes editoras, passou por Sem Paletó (blog próprio), Papelpop, iG, GQ e Caras.
+- Projetos: 6 apps no ar feitos com IA; em 2024 vendeu a ideia de voltar a imprimir a revista CAPRICHO, dez anos depois da última edição; coordenou a série em vídeo "Encontre sua natureza", para a Jeep, com drones e equipe grande; criou o próprio CRM com o Claude.
+- Prêmio: o projeto Caminhos Para o Futuro (GE e Época Negócios), liderado por ele, ganhou o prêmio de Melhor Projeto de Branded Content da Editora Globo em 2016.
 
 ## Apps e sites criados por ele
 - [Wrapped 2026](https://wrapped.caiocaprioli.com.br/): o que bombou no seu Instagram em 2026, em imagens e vídeo
