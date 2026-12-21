@@ -64,6 +64,8 @@ export default {
       else if (/\.(webp|jpe?g|png|gif|svg|ico)$/i.test(url.pathname)) h.set('Cache-Control', 'public, max-age=604800');
       else h.set('Cache-Control', 'public, max-age=0, must-revalidate');
     }
+    // página de erro: status 404 de verdade e fora do índice
+    if (res.status === 404) { h.set('X-Robots-Tag', 'noindex'); h.set('Cache-Control', 'public, max-age=300'); }
     const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
     return html ? new HTMLRewriter().on('script', { element(el) { el.setAttribute('nonce', nonce); } }).transform(out) : out;
   },

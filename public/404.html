@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Estação não encontrada · Caio Caprioli</title><meta name="robots" content="noindex"><meta name="theme-color" content="#16140f">
+<title>Estação não encontrada · Caio Caprioli</title><meta name="robots" content="noindex, follow">
+<meta name="description" content="Erro 404: esta página não existe ou foi removida. Volte para a página inicial."><meta name="theme-color" content="#16140f">
 <link rel="icon" href="https://caiocaprioli.com.br/favicon.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#16140f;color:#efe6d2;font-family:'Unbounded','Arial Black',Impact,system-ui,sans-serif}
@@ -35,14 +36,13 @@
 .t1{bottom:calc(var(--rail) + 1.6vh);opacity:.55}.t2{bottom:var(--rail)}
 .fio{position:absolute;left:0;right:0;bottom:calc(var(--rail) - var(--bw) * .0571 + 4px + var(--bw) * .5464);height:2px;background:#151310;opacity:.85;box-shadow:0 1px 0 rgba(255,255,255,.08)}
 /* fita policial */
-.fita{position:absolute;left:-10vw;width:120vw;height:clamp(30px,4.2vw,46px);background:#f6d31d;color:#111;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-top:4px solid #111;border-bottom:4px solid #111;font:900 clamp(13px,1.9vw,20px)/1 'Arial Black',Impact,system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 8px 14px rgba(0,0,0,.35);z-index:3}
-.fita{left:auto;right:-14vw;width:62vw;z-index:5;transform-origin:0 50%}
-.f1{bottom:31%;transform:rotate(16deg)}.f2{bottom:7%;transform:rotate(-14deg)}
-.poste{position:absolute;bottom:calc(var(--rail) - 1vh);width:14px;height:24vh;background:linear-gradient(90deg,#c9c2b2,#8a8478);border-radius:4px 4px 0 0;z-index:4}.poste::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:10px;border-radius:3px;background:#2b2722}
-.p1{right:30vw}.p2{right:8vw;height:30vh}
-.fita i{font-style:normal;padding:0 .7em}
+.fita{position:absolute;left:0;width:100vw;height:clamp(30px,4.2vw,46px);background:#f6d31d;color:#111;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-top:4px solid #111;border-bottom:4px solid #111;font:900 clamp(13px,1.9vw,20px)/1 'Arial Black',Impact,system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 8px 14px rgba(0,0,0,.35);z-index:3}
+.f1{bottom:calc(var(--rail) - var(--bw) * .0571 + var(--bw) * .50 + 1.5vh);transform:none;z-index:3;justify-content:flex-start}
+.fita i{padding:0 2.2em}
+.fita i{font-style:normal}
 /* bonde */
-.bonde{position:absolute;left:6vw;bottom:calc(var(--rail) - var(--bw) * .0571 + 4px);width:var(--bw);padding:0;border:0;background:none;cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bonde{display:block;position:absolute;left:6vw;bottom:calc(var(--rail) - var(--bw) * .0571 + 4px);width:var(--bw);padding:0;border:0;background:none;cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
 .bonde svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
 .bonde:hover .corpo{transform:translateY(-3px)}.corpo{transition:transform .25s}
 .bonde:focus-visible{outline:3px solid #f6d31d;outline-offset:6px;border-radius:12px}
@@ -59,8 +59,8 @@
 .vai .roda{animation:gira .3s linear infinite}@keyframes gira{to{transform:rotate(-360deg)}}
 .faisca{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 10px 4px #ffd84a;opacity:0}
 .vai .faisca{animation:faisca .12s steps(2) 6 .2s}@keyframes faisca{50%{opacity:1}}
-@media (orientation:portrait) and (max-width:1100px){.cena{--bw:min(90vw,680px);--rail:13vh}.num{font-size:min(40vw,34vh)}.f1{bottom:36%;transform:rotate(18deg)}.f2{bottom:6%;transform:rotate(-20deg)}.fita{width:90vw;right:-40vw}.bonde{left:3vw}}
-@media (max-width:700px) and (orientation:portrait){.cena{--bw:92vw;--rail:13vh}.num{font-size:46vw;top:23%}.parede{bottom:44%}.plat{bottom:32%}.via{height:32%}.num{top:24%}.bonde{left:2vw}.fita{width:90vw;right:-40vw}.f1{bottom:36%;transform:rotate(18deg)}.f2{bottom:6%;transform:rotate(-20deg)}.p1{right:14vw}.p2{display:none}.placa{top:13%}}
+@media (orientation:portrait) and (max-width:1100px){.cena{--bw:min(90vw,680px);--rail:13vh}.num{font-size:min(40vw,34vh)}.bonde{left:3vw}}
+@media (max-width:700px) and (orientation:portrait){.cena{--bw:92vw;--rail:13vh}.num{font-size:46vw;top:23%}.parede{bottom:44%}.plat{bottom:32%}.via{height:32%}.num{top:24%}.bonde{left:2vw}.placa{top:13%}}
 @media (max-height:500px) and (orientation:landscape){.cena{--rail:14vh;--bw:min(440px,50vw)}.bonde{left:3vw}.placa{top:6%}.num{top:12%}.lamp{display:none}}
 </style></head>
 <body>
@@ -76,10 +76,8 @@
  <h1 class="num" aria-label="Erro 404: essa página não existe">404</h1>
  <div class="plat" aria-hidden="true"></div>
  <div class="via" aria-hidden="true"><div class="trilho t1"></div><div class="trilho t2"></div></div>
- <div class="poste p1" aria-hidden="true"></div><div class="poste p2" aria-hidden="true"></div>
  <div class="fita f1" aria-hidden="true"></div>
- <div class="fita f2" aria-hidden="true"></div>
- <button class="bonde" id="bonde" type="button" aria-label="Voltar para a home">
+ <a class="bonde" id="bonde" href="/" aria-label="Voltar para a página inicial">
   <svg viewBox="0 0 560 300" aria-hidden="true">
    <g class="corpo">
     <!-- alavanca do trole até o fio -->
@@ -122,13 +120,14 @@
    <defs><linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
   </svg>
   <span class="faisca" style="left:78.5%;top:-3%"></span>
- </button>
+ </a>
+ <p class="sr">Erro 404. A página que você procurou não existe ou foi removida. <a href="/">Voltar para a página inicial</a>.</p>
  <p class="dica">toque no bonde para voltar · <a href="https://caiocaprioli.com.br/">caiocaprioli.com.br</a></p>
 </main>
 <script>
 (() => {
   const frase = 'ESSA PÁGINA NÃO EXISTE';
-  document.querySelectorAll('.fita').forEach((f) => { let h = ''; for (let i = 0; i < 6; i++) h += '<i>' + frase + '</i><i>✕</i>'; f.innerHTML = h; });
+  document.querySelectorAll('.fita').forEach((f) => { let h = ''; for (let i = 0; i < 14; i++) h += '<i>' + frase + '</i>'; f.innerHTML = h; });
   // cada letra vira um pedaço que pode sair voando
   const quebra = (el) => { el.querySelectorAll('i').length ? el.querySelectorAll('i').forEach(quebra) : (el.innerHTML = [...el.textContent].map((c) => '<span>' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('')); };
   quebra(document.querySelector('.num')); document.querySelectorAll('.fita').forEach(quebra);
@@ -141,7 +140,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = '/'; return; }
     c.classList.add('vai'); setTimeout(() => { location.href = '/'; }, 1250);
   };
-  document.getElementById('bonde').addEventListener('click', partir);
+  document.getElementById('bonde').addEventListener('click', (e) => { e.preventDefault(); partir(); });
 })();
 </script>
 </body></html>
