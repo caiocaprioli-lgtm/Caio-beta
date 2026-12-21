@@ -58,7 +58,7 @@
 @keyframes poeira{10%{opacity:.5}90%{opacity:.3}to{transform:translate(40px,-160px);opacity:0}}
 
 /* pano velho pendurado na lateral do bonde */
-.pano{position:absolute;left:34%;top:33%;width:50%;height:31%;transform-origin:50% 0;animation:vento 2.6s ease-in-out infinite;z-index:2}
+.pano{position:absolute;left:26%;top:38%;width:48%;height:32%;transform-origin:50% 0;animation:vento 2.6s ease-in-out infinite;z-index:2}
 .corda{position:absolute;top:-14%;width:2px;height:18%;background:#2d261f}.c1{left:6%;transform:rotate(-8deg)}.c2{right:6%;transform:rotate(8deg)}
 .tecido{position:absolute;inset:0;display:grid;place-items:center;background:
  radial-gradient(30% 40% at 22% 30%,rgba(120,100,70,.28),transparent 70%),radial-gradient(25% 35% at 78% 64%,rgba(110,90,60,.25),transparent 70%),
@@ -101,53 +101,42 @@
  <div class="fita f1" aria-hidden="true"></div>
  <a class="bonde" id="bonde" href="/" aria-label="Voltar para a página inicial">
   <svg viewBox="0 0 560 300" aria-hidden="true">
-   <defs>
-    <linearGradient id="madeira" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5236"/><stop offset="1" stop-color="#5a3a26"/></linearGradient>
-    <linearGradient id="latao" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f7a50"/><stop offset=".5" stop-color="#b7a374"/><stop offset="1" stop-color="#7d6a45"/></linearGradient>
-    <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6652"/><stop offset="1" stop-color="#33483a"/></linearGradient>
-   </defs>
    <g class="corpo">
     <!-- alavanca do trole até o fio -->
-    <line x1="330" y1="56" x2="440" y2="-6" stroke="#1a1714" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="440" cy="-6" r="6" fill="#1a1714"/>
-    <rect x="318" y="50" width="26" height="10" rx="3" fill="#2b241d"/>
-    <!-- teto verde arredondado -->
-    <path d="M30 80 Q32 58 62 56 L506 56 Q530 58 532 80 Z" fill="url(#verde)"/>
-    <rect x="26" y="78" width="510" height="7" rx="3" fill="#2c3d31"/>
-    <!-- interior aberto: fundo escuro e bancos de madeira -->
-    <rect x="100" y="85" width="420" height="113" fill="#231a14"/>
-    <rect x="138" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="140" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="184" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="186" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="230" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="232" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="276" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="278" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="322" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="324" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="368" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="370" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="414" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="416" y="126" width="30" height="22" rx="3" fill="#4a3020"/><rect x="460" y="146" width="34" height="9" rx="2" fill="#5a3a26"/><rect x="462" y="126" width="30" height="22" rx="3" fill="#4a3020"/>
-    <!-- lambrequins verdes sob o teto -->
-    <path d="M104 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M150 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M196 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M242 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M288 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M334 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M380 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M426 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/><path d="M472 84 h46 v8 q-11.5 9 -23 0 q-11.5 9 -23 0 z" fill="#3f5745"/>
-    <!-- colunas de latão -->
-    <rect x="128" y="84" width="7" height="114" fill="url(#latao)"/><rect x="174" y="84" width="7" height="114" fill="url(#latao)"/><rect x="220" y="84" width="7" height="114" fill="url(#latao)"/><rect x="266" y="84" width="7" height="114" fill="url(#latao)"/><rect x="312" y="84" width="7" height="114" fill="url(#latao)"/><rect x="358" y="84" width="7" height="114" fill="url(#latao)"/><rect x="404" y="84" width="7" height="114" fill="url(#latao)"/><rect x="450" y="84" width="7" height="114" fill="url(#latao)"/><rect x="496" y="84" width="7" height="114" fill="url(#latao)"/>
-    <rect x="516" y="84" width="8" height="114" fill="url(#latao)"/>
-    <!-- barra de segurar verde -->
-    <rect x="100" y="166" width="424" height="5" rx="2" fill="#3d5644"/>
-    <!-- saia de madeira -->
-    <rect x="96" y="196" width="432" height="28" rx="3" fill="url(#madeira)"/>
-    <g stroke="#4a3020" stroke-width="2" fill="none"><rect x="104" y="201" width="128" height="18" rx="2"/><rect x="240" y="201" width="136" height="18" rx="2"/><rect x="384" y="201" width="136" height="18" rx="2"/></g>
-    <!-- cabine do motorneiro: frente verde com o número -->
-    <rect x="40" y="85" width="62" height="70" fill="#2a2018"/>
-    <rect x="46" y="92" width="50" height="40" rx="4" fill="#2c343a" stroke="#6e4a33" stroke-width="4"/>
-    <path d="M50 96h14l-12 30z" fill="#fff" opacity=".1"/>
-    <rect x="30" y="150" width="74" height="76" rx="4" fill="url(#verde)" stroke="#8f7a50" stroke-width="3"/>
-    <text x="67" y="200" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="26" fill="#b39a66">404</text>
-    <circle cx="36" cy="160" r="9" fill="#9a8a62" stroke="#5f523a" stroke-width="3"/><circle cx="36" cy="160" r="4" fill="#6e6650"/>
-    <!-- placa de destino na testa -->
-    <rect x="46" y="62" width="50" height="13" rx="2" fill="#1d1712"/><text x="71" y="72" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#c9b98f">HOME</text>
+    <line x1="330" y1="74" x2="440" y2="-6" stroke="#1a1714" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="440" cy="-6" r="7" fill="#1a1714"/>
+    <!-- teto e lanternim -->
+    <rect x="130" y="50" width="300" height="18" rx="6" fill="#3a2a1e"/>
+    <rect x="44" y="64" width="472" height="20" rx="10" fill="#4a3424"/>
+    <!-- caixa vermelha -->
+    <rect x="40" y="80" width="480" height="134" rx="20" fill="#8a463c"/>
+    <rect x="40" y="80" width="480" height="134" rx="20" fill="url(#brilho)"/>
+    <rect x="40" y="160" width="480" height="40" fill="#cbbfa3"/>
+    <rect x="40" y="157" width="480" height="5" fill="#9a7f52"/>
+    <rect x="40" y="199" width="480" height="5" fill="#9a7f52"/>
+    <!-- janelas -->
+    <g fill="#26303a" stroke="#c7bba0" stroke-width="4">
+     <rect x="66" y="94" width="52" height="54" rx="7"/><rect x="132" y="94" width="52" height="54" rx="7"/><rect x="198" y="94" width="52" height="54" rx="7"/>
+     <rect x="310" y="94" width="52" height="54" rx="7"/><rect x="376" y="94" width="52" height="54" rx="7"/><rect x="442" y="94" width="52" height="54" rx="7"/>
+    </g>
+    <g fill="#fff" opacity=".14"><path d="M70 98h20l-18 44z"/><path d="M136 98h20l-18 44z"/><path d="M314 98h20l-18 44z"/><path d="M380 98h20l-18 44z"/></g>
+    <!-- porta -->
+    <rect x="262" y="92" width="36" height="106" rx="6" fill="#6c362f" stroke="#c7bba0" stroke-width="4"/>
+    <!-- número e farol -->
+    <circle cx="76" cy="180" r="12" fill="#141210"/><text x="76" y="185" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" fill="#ffe8a3">C</text>
+    <circle cx="486" cy="180" r="12" fill="#141210"/><text x="486" y="185" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" fill="#ffe8a3">H</text>
+    <circle cx="40" cy="150" r="9" fill="#b9ae8c" stroke="#3a2a1e" stroke-width="3"/>
    </g>
-   <!-- estribo e truque baixo, rodas pequenas escondidas sobre o trilho -->
-   <rect x="96" y="226" width="432" height="6" rx="2" fill="#3a2a1e"/>
-   <rect x="28" y="226" width="78" height="6" rx="2" fill="#2f3f33"/>
-   <g stroke="#2f3f33" stroke-width="3"><line x1="30" y1="232" x2="22" y2="256"/><line x1="44" y1="232" x2="38" y2="256"/><line x1="58" y1="232" x2="54" y2="256"/><line x1="20" y1="248" x2="60" y2="248"/></g>
-   <rect x="120" y="234" width="390" height="14" rx="3" fill="#1c1813"/>
-   <g fill="#2a2520" stroke="#4d463d" stroke-width="2">
-    <g class="roda"><circle cx="160" cy="257" r="11"/><path d="M160 248v18M151 257h18" stroke="#3a342d"/></g>
-    <g class="roda"><circle cx="196" cy="257" r="11"/><path d="M196 248v18M187 257h18" stroke="#3a342d"/></g>
-    <g class="roda"><circle cx="430" cy="257" r="11"/><path d="M430 248v18M421 257h18" stroke="#3a342d"/></g>
-    <g class="roda"><circle cx="466" cy="257" r="11"/><path d="M466 248v18M457 257h18" stroke="#3a342d"/></g>
+   <!-- truque e rodas -->
+   <rect x="70" y="214" width="420" height="16" rx="6" fill="#211c17"/>
+   <rect x="54" y="210" width="34" height="10" rx="3" fill="#2b241d"/>
+   <g fill="#1a1612" stroke="#6b645a" stroke-width="3">
+    <g class="roda"><circle cx="122" cy="246" r="22"/><path d="M122 226v40M102 246h40" stroke="#4c463f"/></g>
+    <g class="roda"><circle cx="190" cy="246" r="22"/><path d="M190 226v40M170 246h40" stroke="#4c463f"/></g>
+    <g class="roda"><circle cx="370" cy="246" r="22"/><path d="M370 226v40M350 246h40" stroke="#4c463f"/></g>
+    <g class="roda"><circle cx="438" cy="246" r="22"/><path d="M438 226v40M418 246h40" stroke="#4c463f"/></g>
    </g>
+   <defs><linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
   </svg>
   <span class="pano" aria-hidden="true"><span class="corda c1"></span><span class="corda c2"></span><span class="tecido"><b>voltar pra home</b></span><i class="ponta p1"></i><i class="ponta p2"></i><i class="ponta p3"></i></span>
   <span class="faisca" style="left:78.5%;top:-3%"></span>
