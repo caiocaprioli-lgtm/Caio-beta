@@ -1,6 +1,147 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estação não encontrada · Caio Caprioli</title><meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>html,body{margin:0;height:100%;background:#0e0e11;color:#f6ecdf;font-family:Inter,system-ui,sans-serif}main{min-height:100%;display:grid;place-content:center;text-align:center;padding:24px}.k{letter-spacing:.2em;font-size:12px;text-transform:uppercase;opacity:.6}h1{font-size:clamp(40px,9vw,88px);margin:.2em 0;letter-spacing:-.04em}a{display:inline-block;margin-top:18px;padding:14px 22px;border-radius:99px;background:#d2f36b;color:#14141a;font-weight:800;text-decoration:none}</style></head>
-<body><main><p class="k">Linha CHC · erro 404</p><h1>Essa estação não existe.</h1><p>O trem não para aqui. Bora voltar pro Embarque?</p><p><a href="/">Voltar pro início</a></p></main></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estação não encontrada · Caio Caprioli</title><meta name="robots" content="noindex"><meta name="theme-color" content="#16140f">
+<link rel="icon" href="https://caiocaprioli.com.br/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#16140f;color:#efe6d2;font-family:'Unbounded','Arial Black',Impact,system-ui,sans-serif}
+.cena{position:fixed;inset:0;overflow:hidden}
+/* parede de azulejos encardidos */
+.cena{--rail:12vh;--bw:min(640px,70vw,96vh)}
+.parede{position:absolute;inset:0 0 40% 0;background:
+ radial-gradient(120% 70% at 50% 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%),
+ radial-gradient(18% 22% at 12% 64%,rgba(70,52,24,.55),transparent 70%),
+ radial-gradient(26% 30% at 86% 34%,rgba(54,64,40,.5),transparent 70%),
+ radial-gradient(10% 40% at 63% 100%,rgba(40,30,18,.6),transparent 80%),
+ linear-gradient(#cfc6ae 0 0) 0 0/100% 100%;}
+.parede::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(60,52,36,.55) 2px,transparent 2px) 0 0/58px 30px,
+ linear-gradient(rgba(60,52,36,.55) 2px,transparent 2px) 0 0/58px 30px;opacity:.75}
+.parede::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#5b2f22,#3a1d15);box-shadow:inset 0 6px 0 #7a3c29}
+.trinca{position:absolute;stroke:#3b3426;stroke-width:2;fill:none;opacity:.7}
+.lamp{position:absolute;top:5%;height:10px;border-radius:5px;background:#fffbe6;box-shadow:0 0 18px 6px rgba(255,248,214,.55),0 30px 90px 30px rgba(255,244,200,.18)}
+.l1{left:12%;width:16%;animation:pisca 7s infinite}.l2{right:14%;width:14%;opacity:.12;box-shadow:none;background:#6d6656}
+@keyframes pisca{0%,61%,63%,65%,100%{opacity:1}62%,64%{opacity:.15}}
+.placa{position:absolute;left:50%;top:9%;transform:translateX(-50%) rotate(-2deg);padding:8px 16px;border:3px solid #e9e2cf;background:#1d3b72;color:#e9e2cf;font:700 clamp(10px,1.4vw,15px)/1.2 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.placa s{opacity:.7}
+.num{position:absolute;left:0;right:0;top:15%;margin:0;text-align:center;font:900 clamp(110px,min(34vw,44vh),430px)/.8 'Unbounded','Arial Black',Impact,sans-serif;letter-spacing:-.06em;color:#1b1813;opacity:.86;mix-blend-mode:multiply;text-shadow:3px 4px 0 rgba(255,255,255,.12);filter:url(#tinta)}
+.num span,.fita span{display:inline-block;will-change:transform}
+/* plataforma e trilho */
+.plat{position:absolute;left:0;right:0;bottom:28%;height:12%;background:linear-gradient(#57524a,#3f3b35);box-shadow:inset 0 -3px 0 #2a2723}
+.plat::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg,#e7c22a 0 34px,#c9a51f 34px 36px);opacity:.85}
+.plat::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(#25221e,rgba(0,0,0,0))}
+.via{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(#211e19,#14120e)}
+.via::before{content:"";position:absolute;left:-40px;right:-40px;bottom:calc(var(--rail) - 2.2vh);height:3.6vh;background:repeating-linear-gradient(90deg,#3a2d20 0 26px,transparent 26px 64px);opacity:.9}
+.trilho{position:absolute;left:0;right:0;height:7px;background:linear-gradient(#b8b2a6,#6b665e);box-shadow:0 2px 0 #0b0a08}
+.t1{bottom:calc(var(--rail) + 1.6vh);opacity:.55}.t2{bottom:var(--rail)}
+.fio{position:absolute;left:0;right:0;bottom:calc(var(--rail) - var(--bw) * .0571 + 4px + var(--bw) * .5464);height:2px;background:#151310;opacity:.85;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+/* fita policial */
+.fita{position:absolute;left:-10vw;width:120vw;height:clamp(30px,4.2vw,46px);background:#f6d31d;color:#111;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border-top:4px solid #111;border-bottom:4px solid #111;font:900 clamp(13px,1.9vw,20px)/1 'Arial Black',Impact,system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 8px 14px rgba(0,0,0,.35);z-index:3}
+.fita{left:auto;right:-14vw;width:62vw;z-index:5;transform-origin:0 50%}
+.f1{bottom:31%;transform:rotate(16deg)}.f2{bottom:7%;transform:rotate(-14deg)}
+.poste{position:absolute;bottom:calc(var(--rail) - 1vh);width:14px;height:24vh;background:linear-gradient(90deg,#c9c2b2,#8a8478);border-radius:4px 4px 0 0;z-index:4}.poste::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:10px;border-radius:3px;background:#2b2722}
+.p1{right:30vw}.p2{right:8vw;height:30vh}
+.fita i{font-style:normal;padding:0 .7em}
+/* bonde */
+.bonde{position:absolute;left:6vw;bottom:calc(var(--rail) - var(--bw) * .0571 + 4px);width:var(--bw);padding:0;border:0;background:none;cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
+.bonde svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
+.bonde:hover .corpo{transform:translateY(-3px)}.corpo{transition:transform .25s}
+.bonde:focus-visible{outline:3px solid #f6d31d;outline-offset:6px;border-radius:12px}
+.bonde .roda{transform-box:fill-box;transform-origin:center}
+.dica{position:absolute;left:50%;bottom:max(2.2vh,env(safe-area-inset-bottom));width:92vw;margin:0;text-align:center;text-shadow:0 1px 2px #000;transform:translateX(-50%);font:700 clamp(10px,1.6vw,12px)/1.5 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bdb39c;opacity:.85;z-index:6}
+.dica a{color:inherit}
+.poeira{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;opacity:0;animation:poeira linear infinite}
+@keyframes poeira{10%{opacity:.5}90%{opacity:.3}to{transform:translate(40px,-160px);opacity:0}}
+/* partida */
+.vai .num span,.vai .fita span{animation:voa .55s cubic-bezier(.6,0,1,.4) forwards;animation-delay:var(--d)}
+@keyframes voa{to{transform:translate(-140vw,var(--y)) skewX(28deg);filter:blur(4px);opacity:.2}}
+.vai .bonde{animation:parte 1.15s cubic-bezier(.75,0,.9,.55) .15s forwards}
+@keyframes parte{0%{transform:none}12%{transform:translateX(14px)}100%{transform:translateX(-150vw)}}
+.vai .roda{animation:gira .3s linear infinite}@keyframes gira{to{transform:rotate(-360deg)}}
+.faisca{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 10px 4px #ffd84a;opacity:0}
+.vai .faisca{animation:faisca .12s steps(2) 6 .2s}@keyframes faisca{50%{opacity:1}}
+@media (orientation:portrait) and (max-width:1100px){.cena{--bw:min(90vw,680px);--rail:13vh}.num{font-size:min(40vw,34vh)}.f1{bottom:36%;transform:rotate(18deg)}.f2{bottom:6%;transform:rotate(-20deg)}.fita{width:90vw;right:-40vw}.bonde{left:3vw}}
+@media (max-width:700px) and (orientation:portrait){.cena{--bw:92vw;--rail:13vh}.num{font-size:46vw;top:23%}.parede{bottom:44%}.plat{bottom:32%}.via{height:32%}.num{top:24%}.bonde{left:2vw}.fita{width:90vw;right:-40vw}.f1{bottom:36%;transform:rotate(18deg)}.f2{bottom:6%;transform:rotate(-20deg)}.p1{right:14vw}.p2{display:none}.placa{top:13%}}
+@media (max-height:500px) and (orientation:landscape){.cena{--rail:14vh;--bw:min(440px,50vw)}.bonde{left:3vw}.placa{top:6%}.num{top:12%}.lamp{display:none}}
+</style></head>
+<body>
+<main class="cena" id="cena">
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+ <div class="parede" aria-hidden="true">
+  <svg class="trinca" style="left:7%;top:18%;width:22%;height:40%" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 8 L22 20 L30 44 L48 52 L58 80 L74 88 M30 44 L12 60"/></svg>
+  <svg class="trinca" style="right:6%;top:40%;width:18%;height:30%" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0 L78 18 L70 40 L50 46 L40 70 M70 40 L88 64"/></svg>
+ </div>
+ <div class="fio" aria-hidden="true"></div>
+ <div class="lamp l1" aria-hidden="true"></div><div class="lamp l2" aria-hidden="true"></div>
+ <p class="placa" aria-hidden="true">Linha CHC · <s>estação</s> desativada</p>
+ <h1 class="num" aria-label="Erro 404: essa página não existe">404</h1>
+ <div class="plat" aria-hidden="true"></div>
+ <div class="via" aria-hidden="true"><div class="trilho t1"></div><div class="trilho t2"></div></div>
+ <div class="poste p1" aria-hidden="true"></div><div class="poste p2" aria-hidden="true"></div>
+ <div class="fita f1" aria-hidden="true"></div>
+ <div class="fita f2" aria-hidden="true"></div>
+ <button class="bonde" id="bonde" type="button" aria-label="Voltar para a home">
+  <svg viewBox="0 0 560 300" aria-hidden="true">
+   <g class="corpo">
+    <!-- alavanca do trole até o fio -->
+    <line x1="330" y1="74" x2="440" y2="-6" stroke="#1a1714" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="440" cy="-6" r="7" fill="#1a1714"/>
+    <!-- teto e lanternim -->
+    <rect x="130" y="50" width="300" height="18" rx="6" fill="#3a2a1e"/>
+    <rect x="44" y="64" width="472" height="20" rx="10" fill="#4a3424"/>
+    <!-- caixa vermelha -->
+    <rect x="40" y="80" width="480" height="134" rx="20" fill="#a72624"/>
+    <rect x="40" y="80" width="480" height="134" rx="20" fill="url(#brilho)"/>
+    <rect x="40" y="160" width="480" height="40" fill="#efe1bf"/>
+    <rect x="40" y="157" width="480" height="5" fill="#d9a441"/>
+    <rect x="40" y="199" width="480" height="5" fill="#d9a441"/>
+    <!-- janelas -->
+    <g fill="#26303a" stroke="#efe1bf" stroke-width="4">
+     <rect x="66" y="94" width="52" height="54" rx="7"/><rect x="132" y="94" width="52" height="54" rx="7"/><rect x="198" y="94" width="52" height="54" rx="7"/>
+     <rect x="310" y="94" width="52" height="54" rx="7"/><rect x="376" y="94" width="52" height="54" rx="7"/><rect x="442" y="94" width="52" height="54" rx="7"/>
+    </g>
+    <g fill="#fff" opacity=".14"><path d="M70 98h20l-18 44z"/><path d="M136 98h20l-18 44z"/><path d="M314 98h20l-18 44z"/><path d="M380 98h20l-18 44z"/></g>
+    <!-- porta -->
+    <rect x="262" y="92" width="36" height="106" rx="6" fill="#7e1b1a" stroke="#efe1bf" stroke-width="4"/>
+    <!-- placa de destino -->
+    <rect x="128" y="166" width="304" height="28" rx="5" fill="#141210"/>
+    <text x="280" y="186" text-anchor="middle" font-family="'Courier New',monospace" font-weight="700" font-size="17" fill="#ffe8a3" letter-spacing="1.5">VOLTAR PARA A HOME</text>
+    <!-- número e farol -->
+    <circle cx="76" cy="180" r="12" fill="#141210"/><text x="76" y="185" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" fill="#ffe8a3">C</text>
+    <circle cx="486" cy="180" r="12" fill="#141210"/><text x="486" y="185" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="11" fill="#ffe8a3">H</text>
+    <circle cx="40" cy="150" r="9" fill="#fff3c4" stroke="#3a2a1e" stroke-width="3"/>
+   </g>
+   <!-- truque e rodas -->
+   <rect x="70" y="214" width="420" height="16" rx="6" fill="#211c17"/>
+   <rect x="54" y="210" width="34" height="10" rx="3" fill="#2b241d"/>
+   <g fill="#1a1612" stroke="#6b645a" stroke-width="3">
+    <g class="roda"><circle cx="122" cy="246" r="22"/><path d="M122 226v40M102 246h40" stroke="#4c463f"/></g>
+    <g class="roda"><circle cx="190" cy="246" r="22"/><path d="M190 226v40M170 246h40" stroke="#4c463f"/></g>
+    <g class="roda"><circle cx="370" cy="246" r="22"/><path d="M370 226v40M350 246h40" stroke="#4c463f"/></g>
+    <g class="roda"><circle cx="438" cy="246" r="22"/><path d="M438 226v40M418 246h40" stroke="#4c463f"/></g>
+   </g>
+   <defs><linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+  </svg>
+  <span class="faisca" style="left:78.5%;top:-3%"></span>
+ </button>
+ <p class="dica">toque no bonde para voltar · <a href="https://caiocaprioli.com.br/">caiocaprioli.com.br</a></p>
+</main>
+<script>
+(() => {
+  const frase = 'ESSA PÁGINA NÃO EXISTE';
+  document.querySelectorAll('.fita').forEach((f) => { let h = ''; for (let i = 0; i < 6; i++) h += '<i>' + frase + '</i><i>✕</i>'; f.innerHTML = h; });
+  // cada letra vira um pedaço que pode sair voando
+  const quebra = (el) => { el.querySelectorAll('i').length ? el.querySelectorAll('i').forEach(quebra) : (el.innerHTML = [...el.textContent].map((c) => '<span>' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('')); };
+  quebra(document.querySelector('.num')); document.querySelectorAll('.fita').forEach(quebra);
+  document.querySelectorAll('.num span,.fita span').forEach((s, i) => { s.style.setProperty('--d', (Math.random() * 0.25).toFixed(2) + 's'); s.style.setProperty('--y', ((Math.random() - .5) * 60).toFixed(0) + 'px'); });
+  const c = document.getElementById('cena');
+  for (let i = 0; i < 14; i++) { const p = document.createElement('i'); p.className = 'poeira'; p.style.left = Math.random() * 100 + '%'; p.style.top = 20 + Math.random() * 60 + '%'; p.style.animationDuration = 6 + Math.random() * 8 + 's'; p.style.animationDelay = -Math.random() * 10 + 's'; c.appendChild(p); }
+  let foi = false;
+  const partir = () => {
+    if (foi) return; foi = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = '/'; return; }
+    c.classList.add('vai'); setTimeout(() => { location.href = '/'; }, 1250);
+  };
+  document.getElementById('bonde').addEventListener('click', partir);
+})();
+</script>
+</body></html>
