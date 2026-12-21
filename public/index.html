@@ -1075,6 +1075,15 @@ function preencher() {
 }
 addEventListener('scroll', () => requestAnimationFrame(preencher), { passive: true }); addEventListener('resize', preencher); preencher();
 if (!RM) { addEventListener('scroll', () => requestAnimationFrame(parallax), { passive: true }); parallax(); }
+// link direto para uma estação (/#perfil, /#carreira, /#apps, /#passado, /#contato): abre as seções até ela e vai direto, sem a viagem
+function irPara(id, suave) {
+  const alvo = id === 'rodape' ? 'contato' : id; if (GATE.indexOf(alvo) < 0) return;
+  revelar(alvo); liberado = true; fechar(); travar(false);
+  const el = document.getElementById(id); requestAnimationFrame(() => el.scrollIntoView({ behavior: suave ? 'smooth' : 'auto' }));
+}
+const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+if (hashId()) { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; irPara(hashId(), false); addEventListener('load', () => irPara(hashId(), false)); }
+addEventListener('hashchange', () => irPara(hashId(), true));
 })();
 </script>
 </body>
