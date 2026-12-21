@@ -33,6 +33,10 @@ export default {
     if (/^\/(caiosversion|index\.html)\/?$/i.test(url.pathname)) { url.pathname = '/'; return Response.redirect(url.toString(), 301); }
     // eventos de uso: anônimos, sem cookie, sem IP gravado
     if (url.pathname === '/e' && request.method === 'POST') {
+      // limite de requisições: regra de rate limiting na zona (10 por 10 s por IP); aqui, filtros baratos
+      const origem = request.headers.get('origin');
+      const tam = +(request.headers.get('content-length') || 0);
+      if ((origem && origem !== 'https://caiocaprioli.com.br') || tam > 1024) return new Response(null, { status: 204 });
       try {
         const b = JSON.parse((await request.text()).slice(0, 500));
         const nome = String(b.n || '').slice(0, 30);
@@ -41,7 +45,7 @@ export default {
           const disp = /mobi|iphone|android/i.test(ua) ? 'celular' : 'desktop';
           await env.DB.prepare('INSERT INTO eventos (nome, detalhe, pais, disp) VALUES (?,?,?,?)').bind(nome, String(b.l || '').slice(0, 80), request.cf?.country || '', disp).run();
         }
-      } catch (e) {}
+      } catch (e) { console.error('evento /e não gravado:', e && e.message ? e.message : String(e)); }
       return new Response(null, { status: 204 });
     }
     const res = await env.ASSETS.fetch(request);

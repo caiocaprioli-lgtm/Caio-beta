@@ -897,13 +897,20 @@ function abrir(i) {
       else push(el);
     });
     L.forEach((el, n) => { el.classList.add('ca'); el.style.setProperty('--k', Math.min(n, 14)); el.style.setProperty('--j', L.length - n); }); }
-  $('#pop').classList.remove('sai'); $('#pop').classList.add('on'); travar(true); $('#card').scrollTop = 0;
+  if (!$('#pop').classList.contains('on')) popVolta = document.activeElement;
+  $('#pop').inert = false; $('#pop').classList.remove('sai'); $('#pop').classList.add('on'); travar(true); $('#card').scrollTop = 0;
+  const fx = $('#card').querySelector('[data-fechar]'); if (fx) fx.focus({ preventScroll: true });
 }
+// pop-up das estações: fechado fica fora do teclado; aberto prende o Tab; ao fechar, o foco volta para onde estava
+var popVolta = null;
+function popSaiu() { const pop = $('#pop'); pop.inert = true; const v = popVolta; popVolta = null; if (v && v.isConnected && typeof v.focus === 'function' && !v.closest('#pop')) v.focus({ preventScroll: true }); }
+$('#pop').inert = true;
+$('#pop').addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const f = [...$('#pop').querySelectorAll('button,a[href],iframe,[tabindex]:not([tabindex="-1"])')].filter((el) => !el.disabled && el.offsetParent !== null); if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === f.length - 1 || i < 0)) { e.preventDefault(); f[0].focus(); } });
 function fechar() {
   const pop = $('#pop');
-  if (!pop.classList.contains('on') || RM) { pop.classList.remove('on', 'sai'); if (typeof estado === 'function') estado(); return Promise.resolve(); }
+  if (!pop.classList.contains('on') || RM) { const era = pop.classList.contains('on'); pop.classList.remove('on', 'sai'); if (era) popSaiu(); else pop.inert = true; if (typeof estado === 'function') estado(); return Promise.resolve(); }
   pop.classList.add('sai');
-  return wait(300).then(() => { pop.classList.remove('on', 'sai'); if (typeof estado === 'function') estado(); });
+  return wait(300).then(() => { pop.classList.remove('on', 'sai'); popSaiu(); if (typeof estado === 'function') estado(); });
 }
 // trem parado no Embarque: portas abrem e o Caio aparece convidando
 let introFeita = false;
@@ -1016,9 +1023,13 @@ $('#skills').innerHTML = SK.map(([t, v], i) => `<div class="bar" style="--v:${v}
 /* ---------- topo: pular viagem → menu ---------- */
 function topo() { const m = document.getElementById('metro'); document.body.classList.toggle('pos', scrollY > m.offsetTop + m.offsetHeight * .6); }
 addEventListener('scroll', topo, { passive: true }); topo();
-$('#burger').onclick = () => { const on = !document.body.classList.contains('menu-on'); document.body.classList.toggle('menu-on', on); $('#burger').setAttribute('aria-expanded', on); };
-$('#menu').addEventListener('click', (e) => { if (e.target.closest('a') || e.target.id === 'menu') document.body.classList.remove('menu-on'); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape') document.body.classList.remove('menu-on'); });
+// menu: fechado fica fora do teclado e do leitor de tela (inert); aria-expanded sempre em dia; foco entra e volta
+function menu(on, foco) { const m = $('#menu'), bu = $('#burger'); document.body.classList.toggle('menu-on', on); bu.setAttribute('aria-expanded', on); bu.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu'); m.inert = !on; if (on) { const a = m.querySelector('a'); if (a) a.focus({ preventScroll: true }); } else if (foco) bu.focus({ preventScroll: true }); }
+$('#menu').inert = true;
+$('#burger').onclick = () => menu(!document.body.classList.contains('menu-on'));
+$('#menu').addEventListener('click', (e) => { if (e.target.closest('a') || e.target.id === 'menu') menu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-on')) menu(false, true); });
+$('#menu').addEventListener('keydown', (e) => { if (e.key !== 'Tab') return; const f = [$('#burger'), ...$('#menu').querySelectorAll('a,button')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } });
 
 /* ---------- seções: setas, títulos, apps, parallax ---------- */
 const order = ['inicio', 'metro', 'perfil', 'carreira', 'apps', 'passado', 'contato', 'rodape'];
